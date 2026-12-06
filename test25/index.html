@@ -38,6 +38,14 @@
             background-color: #fee2e2 !important;
             box-shadow: 0 5px 0 #dc2626 !important;
         }
+        .word-chip {
+            box-shadow: 0 4px 0 #93c5fd;
+            transition: all 0.12s ease;
+        }
+        .word-chip:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #93c5fd;
+        }
         .logo-trigger {
             cursor: pointer;
             user-select: none;
@@ -298,11 +306,8 @@
             {
                 part: 1,
                 title: "PART 1: Listen and choose the correct answer",
-                subtitle: "Nghe đoạn ghi âm về Mai và Sofia rồi chọn đáp án đúng A, B hoặc C (Câu 1 – 5)",
+                subtitle: "Nghe đoạn ghi âm và chọn đáp án đúng A, B hoặc C (Câu 1 – 5)",
                 audioUrl: AUDIO_PART_1,
-                passage: [
-                    { speaker: "Listening Passage", text: "Hi, I’m Mai. This is my friend, Sofia. She’s from Italy. Now she’s in Ha Noi. We’re in class 5B. We enjoy surfing the internet for delicious recipes and cooking together. We often cook Vietnamese and Italian food. Sofia loves making pizzas, and I like making troi cakes. We often make pizzas, pastas, troi cakes and mooncakes together. It’s fun to share our cultures and hobbies." }
-                ],
                 fallbackScript: "Hi, I'm Mai. This is my friend, Sofia. She's from Italy. Now she's in Ha Noi. We're in class 5B. We enjoy surfing the internet for delicious recipes and cooking together. We often cook Vietnamese and Italian food. Sofia loves making pizzas, and I like making troi cakes. We often make pizzas, pastas, troi cakes and mooncakes together. It's fun to share our cultures and hobbies.",
                 questions: [
                     {
@@ -319,7 +324,7 @@
                         prompt: "Question 2. Where is Sofia from?",
                         options: [{ key: "A", text: "A. Viet Nam" }, { key: "B", text: "B. Ha Noi" }, { key: "C", text: "C. Italy" }],
                         correct: "C",
-                        explanation: "Trong đoạn nghe có câu 'She’s from Italy.' (Cô ấy/Bạn ấy đến từ nước Ý), nên chọn 'C. Italy'."
+                        explanation: "Trong đoạn nghe có câu 'She’s from Italy.' (Bạn ấy đến từ nước Ý), nên chọn 'C. Italy'."
                     },
                     {
                         id: 3,
@@ -339,7 +344,7 @@
                             { key: "C", text: "C. Because they want to share their cultures." }
                         ],
                         correct: "A",
-                        explanation: "Đoạn nghe viết 'We enjoy surfing the internet for delicious recipes' (thích lướt mạng để tìm công thức nấu ăn ngon), nên chọn A."
+                        explanation: "Đoạn nghe nói 'We enjoy surfing the internet for delicious recipes' (thích lướt mạng để tìm công thức nấu ăn ngon), nên chọn A."
                     },
                     {
                         id: 5,
@@ -525,51 +530,46 @@
             {
                 part: 5,
                 title: "PART 5: Make full sentences, using the clues below",
-                subtitle: "Viết câu hoàn chỉnh từ các từ gợi ý (KHÔNG đổi từ gốc) (Câu 21 – 25)",
+                subtitle: "Bấm vào các thẻ từ để sắp xếp thành câu hoàn chỉnh dựa trên gợi ý (Câu 21 – 25)",
                 questions: [
                     {
                         id: 21,
-                        type: "long",
-                        promptBefore: "Question 21. Clues: Huy / often / badminton / afternoon. →",
-                        promptAfter: "",
+                        type: "reorder",
+                        prompt: "Question 21. Gợi ý: Huy / often / badminton / afternoon.",
+                        words: ["plays", "Huy", "afternoon.", "the", "badminton", "often", "in"],
                         correct: "Huy often plays badminton in the afternoon.",
-                        altCorrect: ["Huy often plays badminton in the afternoon"],
-                        explanation: "Chủ ngữ 'Huy' số ít có 'often' (hiện tại đơn) nên thêm 'plays' và cụm 'in the afternoon.': 'Huy often plays badminton in the afternoon.'."
+                        explanation: "Chủ ngữ 'Huy' số ít có 'often' (hiện tại đơn) nên dùng 'plays' và cụm 'in the afternoon.': 'Huy often plays badminton in the afternoon.'."
                     },
                     {
                         id: 22,
-                        type: "long",
-                        promptBefore: "Question 22. Clues: We listen / music /and cook / lunch together / last weekend. →",
-                        promptAfter: "",
+                        type: "reorder",
+                        prompt: "Question 22. Gợi ý: We listen / music / and cook / lunch together / last weekend.",
+                        words: ["cooked", "We", "together", "to", "last", "listened", "and", "lunch", "weekend.", "music"],
                         correct: "We listened to music and cooked lunch together last weekend.",
-                        altCorrect: ["We listened to music and cooked lunch together last weekend"],
                         explanation: "Có 'last weekend' (cuối tuần trước - quá khứ đơn) nên chia 'listened to music and cooked lunch together last weekend.'."
                     },
                     {
                         id: 23,
-                        type: "long",
-                        promptBefore: "Question 23. Clues: What / she / do / Da Nang / last year? →",
-                        promptAfter: "",
+                        type: "reorder",
+                        prompt: "Question 23. Gợi ý: What / she / do / Da Nang / last year?",
+                        words: ["she", "What", "year?", "do", "Da Nang", "did", "last", "in"],
                         correct: "What did she do in Da Nang last year?",
-                        altCorrect: ["What did she do in Da Nang last year"],
                         explanation: "Có 'last year' (năm ngoái - quá khứ đơn) nên câu hỏi chuẩn là: 'What did she do in Da Nang last year?'."
                     },
                     {
                         id: 24,
-                        type: "long",
-                        promptBefore: "Question 24. Clues: Can / you / tell / me / yourself? →",
-                        promptAfter: "",
+                        type: "reorder",
+                        prompt: "Question 24. Gợi ý: Can / you / tell / me / yourself?",
+                        words: ["tell", "Can", "yourself?", "about", "you", "me"],
                         correct: "Can you tell me about yourself?",
-                        altCorrect: ["Can you tell me about yourself"],
                         explanation: "Cụm từ hỏi 'kể cho tớ nghe về bản thân bạn' là 'tell me about yourself': 'Can you tell me about yourself?'."
                     },
                     {
                         id: 25,
-                        type: "long",
-                        promptBefore: "Question 25. Clues: What / school activity / she / like? →",
-                        promptAfter: "",
+                        type: "reorder",
+                        prompt: "Question 25. Gợi ý: What / school activity / she / like?",
+                        words: ["she", "What", "like?", "activity", "does", "school"],
                         correct: "What school activity does she like?",
-                        altCorrect: ["What school activity does she like"],
                         explanation: "Chủ ngữ 'she' số ít ở thì hiện tại đơn dùng trợ động từ 'does' và động từ nguyên thể 'like': 'What school activity does she like?'."
                     }
                 ]
@@ -745,6 +745,7 @@
 
         function isQuestionAnswered(qId) {
             const val = userAnswers[qId];
+            if (Array.isArray(val)) return val.length > 0;
             return val !== undefined && val !== null && val.toString().trim() !== "";
         }
 
@@ -771,12 +772,16 @@
         }
 
         function normalizeStr(s) {
-            return (s || "").toLowerCase().replace(/[’'.,]/g, "").replace(/\s+/g, " ").trim();
+            return (s || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
         }
 
         function checkQuestionCorrect(q) {
             const ans = userAnswers[q.id];
             if (!ans) return false;
+            if (q.type === "reorder") {
+                const userSentence = Array.isArray(ans) ? ans.map(idx => q.words[idx]).join(" ") : ans;
+                return normalizeStr(userSentence) === normalizeStr(q.correct);
+            }
             if (q.type === "long") {
                 const normAns = normalizeStr(ans);
                 if (normAns === normalizeStr(q.correct)) return true;
@@ -841,7 +846,7 @@
             if (p.passage) {
                 html += `
                     <div class="mt-4 bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
-                        <div class="text-xs font-black uppercase text-indigo-600 tracking-wide mb-1">📖 Nội dung đọc / nghe:</div>
+                        <div class="text-xs font-black uppercase text-indigo-600 tracking-wide mb-1">📖 Đoạn văn đọc hiểu:</div>
                         ${p.passage.map(line => `
                             <div class="bg-white px-4 py-3 rounded-xl border border-indigo-100 text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
                                 <span class="font-black text-indigo-700">${line.speaker}:</span> ${line.text}
@@ -899,6 +904,39 @@
                                     </option>
                                 `).join("")}
                             </select>
+                        </div>
+                    `;
+                } else if (q.type === "reorder") {
+                    const selectedIndices = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+                    html += `
+                        <div class="flex flex-wrap gap-2.5 mb-4">
+                            ${q.words.map((w, wIdx) => {
+                                const used = selectedIndices.includes(wIdx);
+                                return `
+                                    <button type="button" ${used || isSubmitted ? 'disabled' : ''} onclick="addReorderWord(${q.id}, ${wIdx})" class="px-4 py-2 rounded-xl font-extrabold text-base border-2 ${
+                                        used 
+                                        ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' 
+                                        : 'bg-sky-100 hover:bg-sky-200 text-sky-900 border-sky-300 word-chip'
+                                    }">
+                                        ${w}
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+                        <div class="min-h-[56px] bg-slate-50 border-2 border-dashed border-sky-300 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+                            ${selectedIndices.length === 0 
+                                ? `<span class="text-slate-400 text-sm font-semibold px-2">Bấm vào các thẻ từ ở trên để xếp thành câu...</span>` 
+                                : selectedIndices.map((wIdx, pos) => `
+                                    <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="removeReorderWord(${q.id}, ${pos})" class="bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                                        ${q.words[wIdx]}
+                                    </button>
+                                `).join("")
+                            }
+                            ${selectedIndices.length > 0 && !isSubmitted ? `
+                                <button type="button" onclick="clearReorder(${q.id})" class="ml-auto text-xs font-bold text-rose-600 hover:underline px-2">
+                                    Xóa xếp lại
+                                </button>
+                            ` : ''}
                         </div>
                     `;
                 } else if (q.type === "long") {
@@ -964,6 +1002,29 @@
             if (isSubmitted) return;
             userAnswers[qId] = key;
             playClickSound();
+            updateProgress();
+            renderPart();
+        }
+
+        function addReorderWord(qId, wordIdx) {
+            if (isSubmitted) return;
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = [];
+            userAnswers[qId].push(wordIdx);
+            playClickSound();
+            updateProgress();
+            renderPart();
+        }
+
+        function removeReorderWord(qId, pos) {
+            if (isSubmitted) return;
+            userAnswers[qId].splice(pos, 1);
+            updateProgress();
+            renderPart();
+        }
+
+        function clearReorder(qId) {
+            if (isSubmitted) return;
+            userAnswers[qId] = [];
             updateProgress();
             renderPart();
         }
