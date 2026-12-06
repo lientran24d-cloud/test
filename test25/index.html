@@ -772,7 +772,7 @@
         }
 
         function normalizeStr(s) {
-            return (s || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+            return (s || "").toLowerCase().replace(/[’'.,]/g, "").replace(/\s+/g, " ").trim();
         }
 
         function checkQuestionCorrect(q) {
@@ -791,6 +791,125 @@
                 return false;
             }
             return ans === q.correct;
+        }
+
+        function findQuestionById(qId) {
+            for (const p of QUIZ_DATA) {
+                const found = p.questions.find(item => item.id === qId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function renderQuestionCard(q) {
+            const isCorrect = isSubmitted ? checkQuestionCorrect(q) : null;
+            let statusBadge = "";
+            if (isSubmitted) {
+                const correctDisplay = q.type === "match"
+                    ? `${q.correct} (${PART2_PIC_OPTIONS.find(m => m.key === q.correct)?.text || ""})`
+                    : q.correct;
+                statusBadge = isCorrect
+                    ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
+                    : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Sai (Đáp án: ${correctDisplay})</span>`;
+            }
+
+            let bodyHtml = "";
+            if (q.type === "mcq") {
+                bodyHtml = renderMcqOptions(q);
+            } else if (q.type === "match") {
+                const selectedVal = userAnswers[q.id] || "";
+                bodyHtml = `
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <label class="text-xs font-extrabold uppercase text-slate-500 flex-shrink-0">Chọn tranh (A – F):</label>
+                        <select onchange="selectOption(${q.id}, this.value)" ${isSubmitted ? 'disabled' : ''}
+                            class="w-full px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base transition focus:outline-none ${
+                                isSubmitted
+                                ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
+                                : selectedVal ? 'border-blue-500 bg-blue-50 text-blue-900' : 'border-slate-300 bg-slate-50 text-slate-700'
+                            }">
+                            <option value="">-- Bấm để chọn bức tranh (A – F) --</option>
+                            ${PART2_PIC_OPTIONS.map(opt => `
+                                <option value="${opt.key}" ${selectedVal === opt.key ? 'selected' : ''}>
+                                    ${opt.text}
+                                </option>
+                            `).join("")}
+                        </select>
+                    </div>
+                `;
+            } else if (q.type === "reorder") {
+                const selectedIndices = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+                bodyHtml = `
+                    <div class="flex flex-wrap gap-2.5 mb-4">
+                        ${q.words.map((w, wIdx) => {
+                            const used = selectedIndices.includes(wIdx);
+                            return `
+                                <button type="button" ${used || isSubmitted ? 'disabled' : ''} onclick="addReorderWord(${q.id}, ${wIdx})" class="px-4 py-2 rounded-xl font-extrabold text-base border-2 ${
+                                    used
+                                    ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                                    : 'bg-sky-100 hover:bg-sky-200 text-sky-900 border-sky-300 word-chip'
+                                }">
+                                    ${w}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                    <div class="min-h-[56px] bg-slate-50 border-2 border-dashed border-sky-300 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+                        ${selectedIndices.length === 0
+                            ? `<span class="text-slate-400 text-sm font-semibold px-2">Bấm vào các thẻ từ ở trên để xếp thành câu...</span>`
+                            : selectedIndices.map((wIdx, pos) => `
+                                <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="removeReorderWord(${q.id}, ${pos})" class="bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                                    ${q.words[wIdx]}
+                                </button>
+                            `).join("")
+                        }
+                        ${selectedIndices.length > 0 && !isSubmitted ? `
+                            <button type="button" onclick="clearReorder(${q.id})" class="ml-auto text-xs font-bold text-rose-600 hover:underline px-2">
+                                Xóa xếp lại
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (q.type === "long") {
+                const currentVal = userAnswers[q.id] || "";
+                bodyHtml = `
+                    <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-extrabold text-slate-800">
+                        <span>${q.promptBefore}</span>
+                        <input type="text" value="${escapeHtml(currentVal)}" ${isSubmitted ? 'disabled' : ''}
+                            oninput="handleLongInput(${q.id}, this.value)"
+                            placeholder="Gõ câu trả lời vào đây..."
+                            class="min-w-[200px] sm:min-w-[260px] flex-1 px-4 py-2.5 rounded-2xl border-2 border-sky-400 focus:border-amber-500 focus:bg-amber-50/40 focus:outline-none font-bold text-base text-slate-800 bg-sky-50/40 transition"
+                        />
+                        <span>${q.promptAfter}</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div id="question-card-${q.id}" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${
+                    isSubmitted
+                    ? (isCorrect ? 'border-emerald-400' : 'border-rose-300')
+                    : 'border-slate-200'
+                }">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                            ${q.type === 'long' ? '' : formatPrompt(q.prompt)}
+                        </h3>
+                        ${statusBadge}
+                    </div>
+                    ${bodyHtml}
+                    ${renderExplanationBox(q, isCorrect)}
+                </div>
+            `;
+        }
+
+        function refreshSingleQuestionCard(qId) {
+            const q = findQuestionById(qId);
+            const cardEl = document.getElementById(`question-card-${qId}`);
+            if (!q || !cardEl) {
+                renderPart();
+                return;
+            }
+            cardEl.outerHTML = renderQuestionCard(q);
         }
 
         function renderPart() {
@@ -857,107 +976,9 @@
             }
 
             html += `</div><div class="space-y-4">`;
-
             p.questions.forEach(q => {
-                const isCorrect = isSubmitted ? checkQuestionCorrect(q) : null;
-                let statusBadge = "";
-                if (isSubmitted) {
-                    const correctDisplay = q.type === "match"
-                        ? `${q.correct} (${PART2_PIC_OPTIONS.find(m => m.key === q.correct)?.text || ""})`
-                        : q.correct;
-                    statusBadge = isCorrect 
-                        ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
-                        : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Sai (Đáp án: ${correctDisplay})</span>`;
-                }
-
-                html += `
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${
-                        isSubmitted 
-                        ? (isCorrect ? 'border-emerald-400' : 'border-rose-300') 
-                        : 'border-slate-200'
-                    }">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
-                                ${q.type === 'long' ? '' : formatPrompt(q.prompt)}
-                            </h3>
-                            ${statusBadge}
-                        </div>
-                `;
-
-                if (q.type === "mcq") {
-                    html += renderMcqOptions(q);
-                } else if (q.type === "match") {
-                    const selectedVal = userAnswers[q.id] || "";
-                    html += `
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <label class="text-xs font-extrabold uppercase text-slate-500 flex-shrink-0">Chọn tranh (A – F):</label>
-                            <select onchange="selectOption(${q.id}, this.value)" ${isSubmitted ? 'disabled' : ''}
-                                class="w-full px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base transition focus:outline-none ${
-                                    isSubmitted
-                                    ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
-                                    : selectedVal ? 'border-blue-500 bg-blue-50 text-blue-900' : 'border-slate-300 bg-slate-50 text-slate-700'
-                                }">
-                                <option value="">-- Bấm để chọn bức tranh (A – F) --</option>
-                                ${PART2_PIC_OPTIONS.map(opt => `
-                                    <option value="${opt.key}" ${selectedVal === opt.key ? 'selected' : ''}>
-                                        ${opt.text}
-                                    </option>
-                                `).join("")}
-                            </select>
-                        </div>
-                    `;
-                } else if (q.type === "reorder") {
-                    const selectedIndices = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
-                    html += `
-                        <div class="flex flex-wrap gap-2.5 mb-4">
-                            ${q.words.map((w, wIdx) => {
-                                const used = selectedIndices.includes(wIdx);
-                                return `
-                                    <button type="button" ${used || isSubmitted ? 'disabled' : ''} onclick="addReorderWord(${q.id}, ${wIdx})" class="px-4 py-2 rounded-xl font-extrabold text-base border-2 ${
-                                        used 
-                                        ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' 
-                                        : 'bg-sky-100 hover:bg-sky-200 text-sky-900 border-sky-300 word-chip'
-                                    }">
-                                        ${w}
-                                    </button>
-                                `;
-                            }).join("")}
-                        </div>
-                        <div class="min-h-[56px] bg-slate-50 border-2 border-dashed border-sky-300 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
-                            ${selectedIndices.length === 0 
-                                ? `<span class="text-slate-400 text-sm font-semibold px-2">Bấm vào các thẻ từ ở trên để xếp thành câu...</span>` 
-                                : selectedIndices.map((wIdx, pos) => `
-                                    <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="removeReorderWord(${q.id}, ${pos})" class="bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm transition">
-                                        ${q.words[wIdx]}
-                                    </button>
-                                `).join("")
-                            }
-                            ${selectedIndices.length > 0 && !isSubmitted ? `
-                                <button type="button" onclick="clearReorder(${q.id})" class="ml-auto text-xs font-bold text-rose-600 hover:underline px-2">
-                                    Xóa xếp lại
-                                </button>
-                            ` : ''}
-                        </div>
-                    `;
-                } else if (q.type === "long") {
-                    const currentVal = userAnswers[q.id] || "";
-                    html += `
-                        <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-extrabold text-slate-800">
-                            <span>${q.promptBefore}</span>
-                            <input type="text" value="${escapeHtml(currentVal)}" ${isSubmitted ? 'disabled' : ''}
-                                oninput="handleLongInput(${q.id}, this.value)"
-                                placeholder="Gõ câu trả lời vào đây..."
-                                class="min-w-[200px] sm:min-w-[260px] flex-1 px-4 py-2.5 rounded-2xl border-2 border-sky-400 focus:border-amber-500 focus:bg-amber-50/40 focus:outline-none font-bold text-base text-slate-800 bg-sky-50/40 transition"
-                            />
-                            <span>${q.promptAfter}</span>
-                        </div>
-                    `;
-                }
-
-                html += renderExplanationBox(q, isCorrect);
-                html += `</div>`;
+                html += renderQuestionCard(q);
             });
-
             html += `</div>`;
             container.innerHTML = html;
         }
@@ -1003,7 +1024,7 @@
             userAnswers[qId] = key;
             playClickSound();
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function addReorderWord(qId, wordIdx) {
@@ -1012,21 +1033,21 @@
             userAnswers[qId].push(wordIdx);
             playClickSound();
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function removeReorderWord(qId, pos) {
             if (isSubmitted) return;
             userAnswers[qId].splice(pos, 1);
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function clearReorder(qId) {
             if (isSubmitted) return;
             userAnswers[qId] = [];
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function handleLongInput(qId, val) {
