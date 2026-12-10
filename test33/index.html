@@ -171,7 +171,7 @@
 
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full uppercase">Grade 3 • Test 3</span>
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full uppercase">Grade 3 • Test 33</span>
                         <span id="studentBadge" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
                             👤 Học viên: Chưa đăng nhập
                         </span>
@@ -202,7 +202,7 @@
         <div id="resultBanner" class="hidden mb-6 bg-white rounded-3xl p-6 border-4 border-emerald-400 shadow-xl text-center">
             <div class="text-4xl mb-2">🎉🏆🎉</div>
             <h2 class="text-2xl font-black text-slate-800">Chúc mừng <span id="resultStudentName" class="text-blue-600"></span> đã hoàn thành bài kiểm tra!</h2>
-            <p class="text-slate-600 font-semibold mt-1">Kết quả của con đã được lưu vào hệ thống của Ms. Linda:</p>
+            <p id="syncStatusText" class="text-slate-600 font-semibold mt-1">Kết quả của con đang được đồng bộ lên hệ thống của Ms. Linda...</p>
             <div class="flex justify-center gap-4 my-4 flex-wrap">
                 <div class="bg-emerald-50 border-2 border-emerald-300 px-6 py-3 rounded-2xl">
                     <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
@@ -250,7 +250,7 @@
                 <div class="flex items-center gap-3">
                     <span class="text-2xl">📊</span>
                     <div>
-                        <h3 class="text-lg sm:text-xl font-black">Bảng Tổng Hợp Kết Quả Học Viên (Đề 3)</h3>
+                        <h3 class="text-lg sm:text-xl font-black">Bảng Tổng Hợp Kết Quả Học Viên (Lớp 3 - Đề 3 / Test 33)</h3>
                         <p class="text-xs text-blue-200 font-semibold">Khu vực dành riêng cho giáo viên • Lighthouse English - Ms. Linda's Class</p>
                     </div>
                 </div>
@@ -261,6 +261,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div class="text-sm font-bold text-slate-600">
                         Tổng số lượt nộp bài: <span id="totalSubmissionsCount" class="text-blue-700 font-black text-base">0</span>
+                        <span id="cloudSourceBadge" class="ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Đang tải...</span>
                     </div>
                     <div class="flex gap-2">
                         <button onclick="exportResultsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow transition">
@@ -291,7 +292,12 @@
         </div>
     </div>
 
+    <!-- Module đồng bộ kết quả qua Supabase -->
+    <script src="../shared/supabase-quiz.js"></script>
+
     <script>
+        const TEST_ID = "test33";
+        const TOTAL_QUESTIONS = 30;
         const GITHUB_BASE = "https://lientran24d-cloud.github.io/test/test33/";
         const STORAGE_KEY = "lighthouse_grade3_test3_results";
 
@@ -665,6 +671,7 @@
         let currentPartIdx = 0;
         let userAnswers = {};
         let isSubmitted = false;
+        let cachedTeacherResults = [];
 
         function init() {
             renderTabs();
@@ -713,47 +720,85 @@
             `;
         }
 
-        function saveStudentResult(correctCount, scoreTen) {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
-            list.unshift({
-                name: currentStudent.name || "Học sinh ẩn danh",
-                className: currentStudent.className || "Lớp 3",
-                correct: correctCount,
-                total: 30,
-                score: scoreTen,
-                submittedAt: timeStr
-            });
+        function readLocalResults() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function writeLocalResults(list) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         }
 
-        function openTeacherModal() {
-            renderTeacherTable();
+        async function saveStudentResult(correctCount, scoreTen) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
+            const record = {
+                name: currentStudent.name || "Học sinh ẩn danh",
+                className: currentStudent.className || "Lớp 3",
+                correct: correctCount,
+                total: TOTAL_QUESTIONS,
+                score: scoreTen,
+                submittedAt: timeStr
+            };
+
+            const localList = readLocalResults();
+            localList.unshift(record);
+            writeLocalResults(localList);
+
+            const statusEl = document.getElementById("syncStatusText");
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.saveResult === "function") {
+                const saved = await window.LighthouseQuizCloud.saveResult({ testId: TEST_ID, ...record });
+                if (statusEl) {
+                    statusEl.textContent = saved
+                        ? "Kết quả của con đã được đồng bộ lên Supabase của Ms. Linda!"
+                        : "Kết quả đã lưu trên máy (chưa đồng bộ được lên Supabase, cô kiểm tra lại key nhé).";
+                }
+            } else if (statusEl) {
+                statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
+            }
+        }
+
+        async function openTeacherModal() {
             document.getElementById("teacherModal").classList.remove("hidden");
+            const badge = document.getElementById("cloudSourceBadge");
+            if (badge) badge.textContent = "Đang đồng bộ Supabase...";
+
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.fetchResults === "function") {
+                const cloudList = await window.LighthouseQuizCloud.fetchResults(TEST_ID);
+                if (Array.isArray(cloudList)) {
+                    cachedTeacherResults = cloudList;
+                    writeLocalResults(cloudList);
+                    if (badge) badge.textContent = "☁️ Đồng bộ từ Supabase";
+                    renderTeacherTable(cachedTeacherResults);
+                    return;
+                }
+            }
+
+            cachedTeacherResults = readLocalResults();
+            if (badge) badge.textContent = "💻 Dữ liệu trên thiết bị này";
+            renderTeacherTable(cachedTeacherResults);
         }
 
         function closeTeacherModal() {
             document.getElementById("teacherModal").classList.add("hidden");
         }
 
-        function renderTeacherTable() {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            document.getElementById("totalSubmissionsCount").textContent = list.length;
+        function renderTeacherTable(list) {
+            const items = Array.isArray(list) ? list : readLocalResults();
+            document.getElementById("totalSubmissionsCount").textContent = items.length;
             const tbody = document.getElementById("resultsTableBody");
 
-            if (list.length === 0) {
+            if (items.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" class="py-8 text-center text-slate-400 font-bold">
-                            Chưa có học sinh nào nộp bài trên thiết bị này.
+                            Chưa có học sinh nào nộp bài cho đề Test 33.
                         </td>
                     </tr>
                 `;
                 return;
             }
 
-            tbody.innerHTML = list.map((item, idx) => `
+            tbody.innerHTML = items.map((item, idx) => `
                 <tr class="hover:bg-blue-50/50 transition">
                     <td class="py-3 px-4 text-slate-500">${idx + 1}</td>
                     <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(item.name)}</td>
@@ -767,13 +812,13 @@
                             ${item.score} điểm
                         </span>
                     </td>
-                    <td class="py-3 px-4 text-xs text-slate-500">${item.submittedAt}</td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(item.submittedAt)}</td>
                 </tr>
             `).join("");
         }
 
         function exportResultsCSV() {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            const list = cachedTeacherResults.length > 0 ? cachedTeacherResults : readLocalResults();
             if (list.length === 0) {
                 alert("Chưa có dữ liệu kết quả để xuất file!");
                 return;
@@ -786,15 +831,19 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "Ket_qua_Tieng_Anh_Lop_3_De3_MsLinda.csv";
+            a.download = "Ket_qua_Tieng_Anh_Lop_3_Test33_MsLinda.csv";
             a.click();
             URL.revokeObjectURL(url);
         }
 
-        function clearAllResults() {
-            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm Đề 3 trên máy này không?")) {
+        async function clearAllResults() {
+            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm của Test 33 (cả trên máy và Supabase) không?")) {
+                if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.clearResults === "function") {
+                    await window.LighthouseQuizCloud.clearResults(TEST_ID);
+                }
                 localStorage.removeItem(STORAGE_KEY);
-                renderTeacherTable();
+                cachedTeacherResults = [];
+                renderTeacherTable([]);
             }
         }
 
@@ -809,7 +858,7 @@
                 const answeredInPart = p.questions.filter(q => isQuestionAnswered(q.id)).length;
                 const allDone = answeredInPart === p.questions.length;
                 return `
-                    <button onclick="goToPart(${idx})" class="flex-shrink-0 px-4 py-2 rounded-2xl font-extrabold text-sm transition flex items-center gap-2 border-2 ${
+                    <button type="button" onclick="goToPart(${idx})" class="flex-shrink-0 px-4 py-2 rounded-2xl font-extrabold text-sm transition flex items-center gap-2 border-2 ${
                         active 
                         ? 'bg-sky-500 text-white border-sky-600 shadow' 
                         : allDone 
@@ -836,18 +885,18 @@
             QUIZ_DATA.forEach(p => p.questions.forEach(q => {
                 if (isQuestionAnswered(q.id)) count++;
             }));
-            document.getElementById("progressText").textContent = `${count} / 30 câu`;
+            document.getElementById("progressText").textContent = `${count} / ${TOTAL_QUESTIONS} câu`;
             renderTabs();
         }
 
         function goToPart(idx) {
-            currentPartIdx = idx;
+            currentPartIdx = Number(idx);
             renderPart();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function changePart(step) {
-            const next = currentPartIdx + step;
+            const next = Number(currentPartIdx) + Number(step);
             if (next >= 0 && next < QUIZ_DATA.length) {
                 goToPart(next);
             }
@@ -908,7 +957,7 @@
                             <span class="font-extrabold text-amber-900 text-sm flex items-center gap-2">
                                 🎧 Trình phát âm thanh Part ${p.part} (test33)
                             </span>
-                            <button onclick="speakFallback(\`${p.fallbackScript.replace(/"/g, '&quot;')}\`)" class="text-xs bg-white hover:bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full border border-amber-300 transition">
+                            <button type="button" onclick="speakFallback(\`${p.fallbackScript.replace(/"/g, '&quot;')}\`)" class="text-xs bg-white hover:bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full border border-amber-300 transition">
                                 🗣️ Đọc giọng mẫu dự phòng
                             </button>
                         </div>
@@ -1135,7 +1184,7 @@
             }
         }
 
-        function submitQuiz() {
+        async function submitQuiz() {
             if (isSubmitted) return;
             let correctCount = 0;
             QUIZ_DATA.forEach(p => {
@@ -1145,11 +1194,11 @@
             });
 
             isSubmitted = true;
-            const scoreTen = ((correctCount / 30) * 10).toFixed(1);
-            saveStudentResult(correctCount, scoreTen);
+            const scoreTen = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
+            await saveStudentResult(correctCount, scoreTen);
 
             document.getElementById("resultStudentName").textContent = currentStudent.name || "con";
-            document.getElementById("scoreCount").textContent = `${correctCount} / 30`;
+            document.getElementById("scoreCount").textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
             document.getElementById("scoreTen").textContent = scoreTen;
             document.getElementById("resultBanner").classList.remove("hidden");
             document.getElementById("submitBtn").disabled = true;
