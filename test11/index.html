@@ -758,26 +758,17 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 
             const statusEl = document.getElementById("syncStatusText");
-            if (window.LighthouseQuizCloud) {
-                const ok = await window.LighthouseQuizCloud.saveResult({
-                    test_id: TEST_ID,
-                    student_name: studentName,
-                    class_name: className,
-                    correct_count: correctCount,
-                    total_questions: TOTAL_QUESTIONS,
-                    score_ten: Number(scoreTen),
-                    submitted_at: timeStr
-                });
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.saveResult === "function") {
+                const saved = await window.LighthouseQuizCloud.saveResult({ testId: TEST_ID, ...record });
                 if (statusEl) {
-                    statusEl.textContent = ok
+                    statusEl.textContent = saved
                         ? "Kết quả của con đã được đồng bộ lên Supabase của Ms. Linda!"
-                        : "Kết quả đã lưu trên máy (chưa đồng bộ được lên Supabase).";
+                        : "Kết quả đã lưu trên máy (chưa đồng bộ được lên Supabase, cô kiểm tra lại key nhé).";
                 }
             } else if (statusEl) {
                 statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
             }
         }
-
         function openTeacherModal() {
             renderTeacherTable();
             document.getElementById("teacherModal").classList.remove("hidden");
