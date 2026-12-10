@@ -919,6 +919,90 @@
             return ans === q.correct;
         }
 
+        function findQuestionById(qId) {
+            for (const p of QUIZ_DATA) {
+                const found = p.questions.find(item => item.id === qId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function renderQuestionCard(q) {
+            const isCorrect = isSubmitted ? checkQuestionCorrect(q) : null;
+            let statusBadge = "";
+            if (isSubmitted) {
+                statusBadge = isCorrect 
+                    ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
+                    : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Sai (Đáp án: ${q.correct})</span>`;
+            }
+
+            let bodyHtml = "";
+            if (q.type === "mcq") {
+                bodyHtml = renderMcqOptions(q);
+            } else if (q.type === "single_pic_mcq") {
+                bodyHtml = `
+                    ${renderSinglePicBox(q)}
+                    ${renderMcqOptions(q)}
+                `;
+            } else if (q.type === "single_pic_reorder") {
+                bodyHtml = `
+                    ${renderSinglePicBox(q)}
+                    ${renderReorderBox(q)}
+                `;
+            } else if (q.type === "reorder") {
+                bodyHtml = renderReorderBox(q);
+            } else if (q.type === "spell") {
+                const currentVal = (userAnswers[q.id] || "").padEnd(q.length, " ");
+                bodyHtml = `
+                    <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-extrabold text-slate-800">
+                        <span>${q.promptPrefix}</span>
+                        <div class="inline-flex gap-1.5 mx-1">
+                            ${Array.from({ length: q.length }).map((_, charIdx) => {
+                                const ch = currentVal[charIdx] === " " ? "" : currentVal[charIdx];
+                                return `
+                                    <input type="text" maxlength="1" value="${ch}" ${isSubmitted ? 'disabled' : ''}
+                                        id="spell_${q.id}_${charIdx}"
+                                        oninput="handleSpellInput(${q.id}, ${charIdx}, ${q.length}, this)"
+                                        onkeydown="handleSpellKeydown(${q.id}, ${charIdx}, event)"
+                                        placeholder="?"
+                                        class="letter-box w-10 h-11 text-center font-black text-lg uppercase rounded-xl border-2 border-sky-400 bg-sky-50 text-sky-900 transition"
+                                    />
+                                `;
+                            }).join("")}
+                        </div>
+                        <span>${q.promptSuffix}</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div id="question-card-${q.id}" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${
+                    isSubmitted 
+                    ? (isCorrect ? 'border-emerald-400' : 'border-rose-300') 
+                    : 'border-slate-200'
+                }">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                            ${q.type === 'spell' ? '' : formatPrompt(q.prompt)}
+                        </h3>
+                        ${statusBadge}
+                    </div>
+                    ${bodyHtml}
+                    ${renderExplanationBox(q, isCorrect)}
+                </div>
+            `;
+        }
+
+        function refreshSingleQuestionCard(qId) {
+            const q = findQuestionById(qId);
+            const cardEl = document.getElementById(`question-card-${qId}`);
+            if (!q || !cardEl) {
+                renderPart();
+                return;
+            }
+            cardEl.outerHTML = renderQuestionCard(q);
+        }
+
         function renderPart() {
             const p = QUIZ_DATA[currentPartIdx];
             const container = document.getElementById("partContainer");
@@ -970,72 +1054,9 @@
             }
 
             html += `</div><div class="space-y-5">`;
-
             p.questions.forEach(q => {
-                const isCorrect = isSubmitted ? checkQuestionCorrect(q) : null;
-                let statusBadge = "";
-                if (isSubmitted) {
-                    statusBadge = isCorrect 
-                        ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
-                        : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Sai (Đáp án: ${q.correct})</span>`;
-                }
-
-                html += `
-                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${
-                        isSubmitted 
-                        ? (isCorrect ? 'border-emerald-400' : 'border-rose-300') 
-                        : 'border-slate-200'
-                    }">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
-                                ${q.type === 'spell' ? '' : formatPrompt(q.prompt)}
-                            </h3>
-                            ${statusBadge}
-                        </div>
-                `;
-
-                if (q.type === "mcq") {
-                    html += renderMcqOptions(q);
-                } else if (q.type === "single_pic_mcq") {
-                    html += `
-                        ${renderSinglePicBox(q)}
-                        ${renderMcqOptions(q)}
-                    `;
-                } else if (q.type === "single_pic_reorder") {
-                    html += `
-                        ${renderSinglePicBox(q)}
-                        ${renderReorderBox(q)}
-                    `;
-                } else if (q.type === "reorder") {
-                    html += renderReorderBox(q);
-                } else if (q.type === "spell") {
-                    const currentVal = (userAnswers[q.id] || "").padEnd(q.length, " ");
-                    html += `
-                        <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-extrabold text-slate-800">
-                            <span>${q.promptPrefix}</span>
-                            <div class="inline-flex gap-1.5 mx-1">
-                                ${Array.from({ length: q.length }).map((_, charIdx) => {
-                                    const ch = currentVal[charIdx] === " " ? "" : currentVal[charIdx];
-                                    return `
-                                        <input type="text" maxlength="1" value="${ch}" ${isSubmitted ? 'disabled' : ''}
-                                            id="spell_${q.id}_${charIdx}"
-                                            oninput="handleSpellInput(${q.id}, ${charIdx}, ${q.length}, this)"
-                                            onkeydown="handleSpellKeydown(${q.id}, ${charIdx}, event)"
-                                            placeholder="?"
-                                            class="letter-box w-10 h-11 text-center font-black text-lg uppercase rounded-xl border-2 border-sky-400 bg-sky-50 text-sky-900 transition"
-                                        />
-                                    `;
-                                }).join("")}
-                            </div>
-                            <span>${q.promptSuffix}</span>
-                        </div>
-                    `;
-                }
-
-                html += renderExplanationBox(q, isCorrect);
-                html += `</div>`;
+                html += renderQuestionCard(q);
             });
-
             html += `</div>`;
             container.innerHTML = html;
         }
@@ -1131,7 +1152,7 @@
             userAnswers[qId] = key;
             playClickSound();
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function addReorderWord(qId, wordIdx) {
@@ -1140,21 +1161,21 @@
             userAnswers[qId].push(wordIdx);
             playClickSound();
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function removeReorderWord(qId, pos) {
             if (isSubmitted) return;
             userAnswers[qId].splice(pos, 1);
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function clearReorder(qId) {
             if (isSubmitted) return;
             userAnswers[qId] = [];
             updateProgress();
-            renderPart();
+            refreshSingleQuestionCard(qId);
         }
 
         function handleSpellInput(qId, charIdx, totalLen, inputEl) {
