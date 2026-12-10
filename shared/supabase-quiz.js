@@ -1,5 +1,5 @@
 window.LighthouseQuizCloud = (() => {
-  const SUPABASE_URL = "https://fiurbtdjtmpkdpngewxe.supabase.co";
+  const SUPABASE_URL = "https://fiurbtdjtmpkdpngewxo.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZpdXJidGRqdG1wa2Rwbmdld3hvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMzg0NDEsImV4cCI6MjA5OTgxNDQ0MX0.9fzk44RLS9cckvIRNGaHHyoksWs8pH-ubG3xtKChHTI";
 
   const headers = {
