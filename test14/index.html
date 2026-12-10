@@ -202,7 +202,7 @@
         <div id="resultBanner" class="hidden mb-6 bg-white rounded-3xl p-6 border-4 border-emerald-400 shadow-xl text-center">
             <div class="text-4xl mb-2">🎉🏆🎉</div>
             <h2 class="text-2xl font-black text-slate-800">Chúc mừng <span id="resultStudentName" class="text-blue-600"></span> đã hoàn thành bài kiểm tra!</h2>
-            <p class="text-slate-600 font-semibold mt-1">Kết quả của con đã được lưu vào hệ thống của Ms. Linda:</p>
+            <p id="syncStatusText" class="text-slate-600 font-semibold mt-1">Kết quả của con đã được lưu vào hệ thống của Ms. Linda:</p>
             <div class="flex justify-center gap-4 my-4 flex-wrap">
                 <div class="bg-emerald-50 border-2 border-emerald-300 px-6 py-3 rounded-2xl">
                     <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
@@ -283,7 +283,11 @@
         </div>
     </div>
 
+    <!-- Module đồng bộ kết quả qua Supabase -->
+    <script src="../shared/supabase-quiz.js"></script>
+
     <script>
+        const TEST_ID = "test14";
         const TOTAL_QUESTIONS = 33;
         const GITHUB_BASE = "https://lientran24d-cloud.github.io/test/test14/";
         const AUDIO_PART_1 = GITHUB_BASE + encodeURIComponent("file nghe part 1.đề 1.4.mp3");
@@ -672,19 +676,43 @@
             `;
         }
 
-        function saveStudentResult(correctCount, scoreTen) {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        async function saveStudentResult(correctCount, scoreTen) {
             const now = new Date();
             const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
-            list.unshift({
-                name: currentStudent.name || "Học sinh ẩn danh",
-                className: currentStudent.className || "Lớp 4",
+            const studentName = currentStudent.name || "Học sinh ẩn danh";
+            const className = currentStudent.className || "Lớp 4";
+
+            const localItem = {
+                name: studentName,
+                className: className,
                 correct: correctCount,
                 total: TOTAL_QUESTIONS,
                 score: scoreTen,
                 submittedAt: timeStr
-            });
+            };
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            list.unshift(localItem);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+            const statusEl = document.getElementById("syncStatusText");
+            if (window.LighthouseQuizCloud) {
+                const ok = await window.LighthouseQuizCloud.saveResult({
+                    test_id: TEST_ID,
+                    student_name: studentName,
+                    class_name: className,
+                    correct_count: correctCount,
+                    total_questions: TOTAL_QUESTIONS,
+                    score_ten: Number(scoreTen),
+                    submitted_at: timeStr
+                });
+                if (statusEl) {
+                    statusEl.textContent = ok
+                        ? "Kết quả của con đã được đồng bộ lên Supabase của Ms. Linda!"
+                        : "Kết quả đã lưu trên máy (chưa đồng bộ được lên Supabase).";
+                }
+            } else if (statusEl) {
+                statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
+            }
         }
 
         function openTeacherModal() {
@@ -696,16 +724,35 @@
             document.getElementById("teacherModal").classList.add("hidden");
         }
 
-        function renderTeacherTable() {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            document.getElementById("totalSubmissionsCount").textContent = list.length;
+        async function renderTeacherTable() {
             const tbody = document.getElementById("resultsTableBody");
+            let list = [];
+
+            if (window.LighthouseQuizCloud) {
+                const cloudRows = await window.LighthouseQuizCloud.fetchResults(TEST_ID);
+                if (Array.isArray(cloudRows) && cloudRows.length > 0) {
+                    list = cloudRows.map(r => ({
+                        name: r.student_name || "Học sinh ẩn danh",
+                        className: r.class_name || "Lớp 4",
+                        correct: r.correct_count ?? 0,
+                        total: r.total_questions ?? TOTAL_QUESTIONS,
+                        score: Number(r.score_ten ?? 0).toFixed(1),
+                        submittedAt: r.submitted_at || ""
+                    }));
+                }
+            }
+
+            if (list.length === 0) {
+                list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            }
+
+            document.getElementById("totalSubmissionsCount").textContent = list.length;
 
             if (list.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" class="py-8 text-center text-slate-400 font-bold">
-                            Chưa có học sinh nào nộp bài trên thiết bị này.
+                            Chưa có học sinh nào nộp bài cho đề này.
                         </td>
                     </tr>
                 `;
@@ -726,7 +773,7 @@
                             ${item.score} điểm
                         </span>
                     </td>
-                    <td class="py-3 px-4 text-xs text-slate-500">${item.submittedAt}</td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(item.submittedAt)}</td>
                 </tr>
             `).join("");
         }
@@ -750,9 +797,12 @@
             URL.revokeObjectURL(url);
         }
 
-        function clearAllResults() {
-            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm Lớp 4 - Đề 1 trên máy này không?")) {
+        async function clearAllResults() {
+            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm Lớp 4 - Đề 1 (test14) không?")) {
                 localStorage.removeItem(STORAGE_KEY);
+                if (window.LighthouseQuizCloud) {
+                    await window.LighthouseQuizCloud.clearResults(TEST_ID);
+                }
                 renderTeacherTable();
             }
         }
@@ -1076,7 +1126,7 @@
             }
         }
 
-        function submitQuiz() {
+        async function submitQuiz() {
             if (isSubmitted) return;
             let correctCount = 0;
             QUIZ_DATA.forEach(p => {
@@ -1087,7 +1137,7 @@
 
             isSubmitted = true;
             const scoreTen = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
-            saveStudentResult(correctCount, scoreTen);
+            await saveStudentResult(correctCount, scoreTen);
 
             document.getElementById("resultStudentName").textContent = currentStudent.name || "con";
             document.getElementById("scoreCount").textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
