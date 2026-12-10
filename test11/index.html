@@ -171,7 +171,7 @@
 
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full uppercase">Review Test</span>
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full uppercase">Test 11 • Review</span>
                         <span id="studentBadge" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
                             👤 Học viên: Chưa đăng nhập
                         </span>
@@ -202,7 +202,7 @@
         <div id="resultBanner" class="hidden mb-6 bg-white rounded-3xl p-6 border-4 border-emerald-400 shadow-xl text-center">
             <div class="text-4xl mb-2">🎉🏆🎉</div>
             <h2 class="text-2xl font-black text-slate-800">Chúc mừng <span id="resultStudentName" class="text-blue-600"></span> đã hoàn thành bài kiểm tra!</h2>
-            <p id="syncStatusText" class="text-slate-600 font-semibold mt-1">Kết quả của con đã được lưu vào hệ thống của Ms. Linda:</p>
+            <p id="syncStatusText" class="text-slate-600 font-semibold mt-1">Kết quả của con đang được đồng bộ lên hệ thống của Ms. Linda...</p>
             <div class="flex justify-center gap-4 my-4 flex-wrap">
                 <div class="bg-emerald-50 border-2 border-emerald-300 px-6 py-3 rounded-2xl">
                     <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
@@ -250,7 +250,7 @@
                 <div class="flex items-center gap-3">
                     <span class="text-2xl">📊</span>
                     <div>
-                        <h3 class="text-lg sm:text-xl font-black">Bảng Tổng Hợp Kết Quả Học Viên (Đề Ôn Tập Tiểu Học)</h3>
+                        <h3 class="text-lg sm:text-xl font-black">Bảng Tổng Hợp Kết Quả Học Viên (Test 11 - Đề Ôn Tập Tiểu Học)</h3>
                         <p class="text-xs text-blue-200 font-semibold">Khu vực dành riêng cho giáo viên • Lighthouse English - Ms. Linda's Class</p>
                     </div>
                 </div>
@@ -261,6 +261,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div class="text-sm font-bold text-slate-600">
                         Tổng số lượt nộp bài: <span id="totalSubmissionsCount" class="text-blue-700 font-black text-base">0</span>
+                        <span id="cloudSourceBadge" class="ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Đang tải...</span>
                     </div>
                     <div class="flex gap-2">
                         <button onclick="exportResultsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow transition">
@@ -691,6 +692,7 @@
         let currentPartIdx = 0;
         let userAnswers = {};
         let isSubmitted = false;
+        let cachedTeacherResults = [];
 
         function init() {
             renderTabs();
@@ -739,14 +741,6 @@
             `;
         }
 
-        async function saveStudentResult(correctCount, scoreTen) {
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
-            const studentName = currentStudent.name || "Học sinh ẩn danh";
-            const className = currentStudent.className || "Tiểu học";
-
-            let cachedTeacherResults = [];
-
         function readLocalResults() {
             return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         }
@@ -758,21 +752,18 @@
         async function saveStudentResult(correctCount, scoreTen) {
             const now = new Date();
             const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
-            const studentName = currentStudent.name || "Học sinh ẩn danh";
-            const className = currentStudent.className || "Tiểu học";
-
             const record = {
-                name: studentName,
-                className: className,
+                name: currentStudent.name || "Học sinh ẩn danh",
+                className: currentStudent.className || "Tiểu học",
                 correct: correctCount,
                 total: TOTAL_QUESTIONS,
                 score: scoreTen,
                 submittedAt: timeStr
             };
 
-            const list = readLocalResults();
-            list.unshift(record);
-            writeLocalResults(list);
+            const localList = readLocalResults();
+            localList.unshift(record);
+            writeLocalResults(localList);
 
             const statusEl = document.getElementById("syncStatusText");
             if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.saveResult === "function") {
@@ -827,7 +818,6 @@
                 `;
                 return;
             }
-            }
 
             tbody.innerHTML = items.map((item, idx) => `
                 <tr class="hover:bg-blue-50/50 transition">
@@ -868,12 +858,13 @@
         }
 
         async function clearAllResults() {
-            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm của đề test11 không?")) {
-                localStorage.removeItem(STORAGE_KEY);
-                if (window.LighthouseQuizCloud) {
+            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm của Test 11 (cả trên máy và Supabase) không?")) {
+                if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.clearResults === "function") {
                     await window.LighthouseQuizCloud.clearResults(TEST_ID);
                 }
-                renderTeacherTable();
+                localStorage.removeItem(STORAGE_KEY);
+                cachedTeacherResults = [];
+                renderTeacherTable([]);
             }
         }
 
@@ -1231,7 +1222,6 @@
 
             isSubmitted = true;
             const scoreTen = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
-            await saveStudentResult(correctCount, scoreTen);
 
             document.getElementById("resultStudentName").textContent = currentStudent.name || "con";
             document.getElementById("scoreCount").textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
@@ -1239,6 +1229,8 @@
             document.getElementById("resultBanner").classList.remove("hidden");
             document.getElementById("submitBtn").disabled = true;
             document.getElementById("submitBtn").classList.add("opacity-50", "cursor-not-allowed");
+
+            await saveStudentResult(correctCount, scoreTen);
 
             renderPart();
             window.scrollTo({ top: 0, behavior: 'smooth' });
