@@ -745,7 +745,23 @@
             const studentName = currentStudent.name || "Học sinh ẩn danh";
             const className = currentStudent.className || "Tiểu học";
 
-            const localItem = {
+            let cachedTeacherResults = [];
+
+        function readLocalResults() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function writeLocalResults(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        async function saveStudentResult(correctCount, scoreTen) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
+            const studentName = currentStudent.name || "Học sinh ẩn danh";
+            const className = currentStudent.className || "Tiểu học";
+
+            const record = {
                 name: studentName,
                 className: className,
                 correct: correctCount,
@@ -753,9 +769,10 @@
                 score: scoreTen,
                 submittedAt: timeStr
             };
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            list.unshift(localItem);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+            const list = readLocalResults();
+            list.unshift(record);
+            writeLocalResults(list);
 
             const statusEl = document.getElementById("syncStatusText");
             if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.saveResult === "function") {
@@ -769,7 +786,7 @@
                 statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
             }
         }
-      
+
         async function openTeacherModal() {
             document.getElementById("teacherModal").classList.remove("hidden");
             const badge = document.getElementById("cloudSourceBadge");
@@ -804,11 +821,12 @@
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" class="py-8 text-center text-slate-400 font-bold">
-                            Chưa có học sinh nào nộp bài cho đề Test 14.
+                            Chưa có học sinh nào nộp bài cho đề Test 11.
                         </td>
                     </tr>
                 `;
                 return;
+            }
             }
 
             tbody.innerHTML = items.map((item, idx) => `
