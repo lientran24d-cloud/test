@@ -769,51 +769,49 @@
                 statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
             }
         }
-        function openTeacherModal() {
-            renderTeacherTable();
+      
+        async function openTeacherModal() {
             document.getElementById("teacherModal").classList.remove("hidden");
+            const badge = document.getElementById("cloudSourceBadge");
+            if (badge) badge.textContent = "Đang đồng bộ Supabase...";
+
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.fetchResults === "function") {
+                const cloudList = await window.LighthouseQuizCloud.fetchResults(TEST_ID);
+                if (Array.isArray(cloudList)) {
+                    cachedTeacherResults = cloudList;
+                    writeLocalResults(cloudList);
+                    if (badge) badge.textContent = "☁️ Đồng bộ từ Supabase";
+                    renderTeacherTable(cachedTeacherResults);
+                    return;
+                }
+            }
+
+            cachedTeacherResults = readLocalResults();
+            if (badge) badge.textContent = "💻 Dữ liệu trên thiết bị này";
+            renderTeacherTable(cachedTeacherResults);
         }
 
         function closeTeacherModal() {
             document.getElementById("teacherModal").classList.add("hidden");
         }
 
-        async function renderTeacherTable() {
+        function renderTeacherTable(list) {
+            const items = Array.isArray(list) ? list : readLocalResults();
+            document.getElementById("totalSubmissionsCount").textContent = items.length;
             const tbody = document.getElementById("resultsTableBody");
-            let list = [];
 
-            if (window.LighthouseQuizCloud) {
-                const cloudRows = await window.LighthouseQuizCloud.fetchResults(TEST_ID);
-                if (Array.isArray(cloudRows) && cloudRows.length > 0) {
-                    list = cloudRows.map(r => ({
-                        name: r.student_name || "Học sinh ẩn danh",
-                        className: r.class_name || "Tiểu học",
-                        correct: r.correct_count ?? 0,
-                        total: r.total_questions ?? TOTAL_QUESTIONS,
-                        score: Number(r.score_ten ?? 0).toFixed(1),
-                        submittedAt: r.submitted_at || ""
-                    }));
-                }
-            }
-
-            if (list.length === 0) {
-                list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-            }
-
-            document.getElementById("totalSubmissionsCount").textContent = list.length;
-
-            if (list.length === 0) {
+            if (items.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" class="py-8 text-center text-slate-400 font-bold">
-                            Chưa có học sinh nào nộp bài cho đề này.
+                            Chưa có học sinh nào nộp bài cho đề Test 14.
                         </td>
                     </tr>
                 `;
                 return;
             }
 
-            tbody.innerHTML = list.map((item, idx) => `
+            tbody.innerHTML = items.map((item, idx) => `
                 <tr class="hover:bg-blue-50/50 transition">
                     <td class="py-3 px-4 text-slate-500">${idx + 1}</td>
                     <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(item.name)}</td>
@@ -833,7 +831,7 @@
         }
 
         function exportResultsCSV() {
-            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            const list = cachedTeacherResults.length > 0 ? cachedTeacherResults : readLocalResults();
             if (list.length === 0) {
                 alert("Chưa có dữ liệu kết quả để xuất file!");
                 return;
