@@ -1098,18 +1098,76 @@ let imgBlock = "";
                 `;
             }
 
-            if (p.isPart3Gallery) {
+           if (p.isPart3Gallery) {
+                const bannerUrl = assetUrl("Panner part3.png");
+                const picQuestionMap = [
+                    { key: "A", qId: 16, label: "Tranh A", correct: "4", explanation: "Tranh A (trang trại) nghe ở câu số 4 -> chọn 4." },
+                    { key: "B", qId: 17, label: "Tranh B", correct: "1", explanation: "Tranh B (trường học) nghe ở câu số 1 -> chọn 1." },
+                    { key: "C", qId: 18, label: "Tranh C", correct: "3", explanation: "Tranh C (Tokyo) nghe ở câu số 3 -> chọn 3." },
+                    { key: "D", qId: 19, label: "Tranh D", correct: "5", explanation: "Tranh D (chơi cầu lông) nghe ở câu số 5 -> chọn 5." },
+                    { key: "E", qId: 20, label: "Tranh E", correct: "2", explanation: "Tranh E (hát) nghe ở câu số 2 -> chọn 2." }
+                ];
+                const nums = ["1", "2", "3", "4", "5"];
+
                 html += `
                     <div class="mt-4 bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4">
-                        <div class="text-xs font-black uppercase text-sky-700 mb-3">🖼️ Bảng tranh A – E (thư mục test16):</div>
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                            ${PART3_PICTURES.map(pic => `
-                                <div onclick="openZoom('${pic.img}', '${escapeHtml(pic.label)}')" class="cursor-pointer bg-white rounded-2xl p-2 border-2 border-sky-100 hover:border-sky-400 transition text-center shadow-sm">
-                                    <img src="${pic.img}" alt="${escapeHtml(pic.label)}" class="h-24 mx-auto object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                                    <div class="hidden">${pic.fallbackSvg || ''}</div>
-                                    <div class="text-xs font-black text-blue-700 mt-1">${escapeHtml(pic.label)}</div>
-                                </div>
-                            `).join("")}
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-black uppercase text-sky-700">
+                                🖼️ Nhìn 5 tranh liền nhau (A – E), nghe âm thanh và chọn số thứ tự (1 – 5) dưới mỗi tranh:
+                            </span>
+                            <button type="button" onclick="openZoom('${bannerUrl}', 'Part A.3 - Tranh A đến E')" class="text-xs bg-white hover:bg-sky-100 text-sky-800 font-bold px-3 py-1 rounded-full border border-sky-300 transition">
+                                🔍 Phóng to tranh
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-2 border-2 border-sky-100 mb-4">
+                            <img src="${bannerUrl}" alt="Tranh A đến E" class="w-full max-h-60 object-contain rounded-xl mx-auto">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5">
+                            ${picQuestionMap.map(item => {
+                                const selected = userAnswers[item.qId] || "";
+                                const isCorrect = isSubmitted ? (selected === item.correct) : null;
+                                return `
+                                    <div id="question-card-${item.qId}" class="bg-white rounded-2xl p-3 border-2 flex flex-col justify-between shadow-sm ${
+                                        isSubmitted
+                                        ? (isCorrect ? 'border-emerald-400' : 'border-rose-300')
+                                        : 'border-sky-200'
+                                    }">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-1 mb-2">
+                                                <span class="text-xs font-black text-blue-700">${escapeHtml(item.label)}</span>
+                                                ${isSubmitted ? (isCorrect
+                                                    ? `<span class="text-[11px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✅ ${item.correct}</span>`
+                                                    : `<span class="text-[11px] font-black text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">❌ Đáp án: ${item.correct}</span>`
+                                                ) : ''}
+                                            </div>
+                                            <div class="grid grid-cols-5 gap-1.5">
+                                                ${nums.map(nk => {
+                                                    const isSel = selected === nk;
+                                                    let btnCls = "bg-slate-50 border-slate-200 text-slate-700 hover:border-sky-400";
+                                                    if (isSubmitted) {
+                                                        if (nk === item.correct) btnCls = "option-correct text-emerald-900";
+                                                        else if (isSel && nk !== item.correct) btnCls = "option-wrong text-rose-900";
+                                                        else btnCls = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                                                    } else if (isSel) {
+                                                        btnCls = "option-selected text-blue-900";
+                                                    }
+                                                    return `
+                                                        <button type="button" onclick="selectOption(${item.qId}, '${nk}')" class="h-9 rounded-xl border-2 font-black text-sm flex items-center justify-center transition ${btnCls}">
+                                                            ${nk}
+                                                        </button>
+                                                    `;
+                                                }).join("")}
+                                            </div>
+                                        </div>
+                                        ${isSubmitted && !isCorrect ? `
+                                            <div class="mt-2.5 bg-amber-50 border border-amber-300 rounded-xl p-2 text-[11px] text-slate-700 leading-snug">
+                                                <div class="font-black text-amber-900">💡 Cô Linda chào ${escapeHtml(getStudentDisplayName())}!</div>
+                                                <div>${escapeHtml(item.explanation)}</div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join("")}
                         </div>
                     </div>
                 `;
