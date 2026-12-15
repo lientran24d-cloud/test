@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Test - Semester 1 - English 4 - Test 3 | Lighthouse English - Ms. Linda's Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #cbd5e1;
+        }
+        .btn-3d:hover {
+            transform: translateY(-2px);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #cbd5e1;
+        }
+        .option-selected {
+            border-color: #3b82f6 !important;
+            background-color: #eff6ff !important;
+            box-shadow: 0 5px 0 #2563eb !important;
+        }
+        .option-correct {
+            border-color: #22c55e !important;
+            background-color: #dcfce7 !important;
+            box-shadow: 0 5px 0 #16a34a !important;
+        }
+        .option-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fee2e2 !important;
+            box-shadow: 0 5px 0 #dc2626 !important;
+        }
+        .word-chip {
+            box-shadow: 0 4px 0 #93c5fd;
+            transition: all 0.12s ease;
+        }
+        .word-chip:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #93c5fd;
+        }
+        .logo-trigger {
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+        .logo-trigger:hover {
+            transform: scale(1.04);
+        }
+        .part-tab-active {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            border-color: #0369a1 !important;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3) !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <!-- MÀN HÌNH ĐĂNG NHẬP HỌC VIÊN -->
+    <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-sky-100 via-amber-50 to-indigo-100">
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-blue-600 max-w-md w-full p-6 sm:p-8 text-center relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-yellow-300/40 rounded-full pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-sky-300/40 rounded-full pointer-events-none"></div>
+
+            <!-- Logo tròn Lighthouse English - Ms Linda's Class (Nhấn đúp để mở Bảng kết quả giáo viên) -->
+            <div class="flex justify-center mb-4">
+                <div ondblclick="openTeacherModal()" title="Lighthouse English - Ms Linda's Class" class="logo-trigger w-32 h-32 rounded-full shadow-lg bg-white p-1 border-2 border-blue-700 flex items-center justify-center overflow-hidden">
+                    <img src="Logo tròn Lien (1).png" alt="Lighthouse English Logo" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg viewBox="0 0 300 300" class="w-full h-full hidden">
+                        <circle cx="150" cy="150" r="144" fill="#ffffff" stroke="#0038a8" stroke-width="6"/>
+                        <circle cx="150" cy="150" r="100" fill="#ffffff" stroke="#0038a8" stroke-width="3.5"/>
+                        <defs>
+                            <path id="topArcLogin" d="M 38,150 A 112,112 0 1,1 262,150" />
+                            <path id="bottomArcLogin" d="M 32,155 A 118,118 0 0,0 268,155" />
+                        </defs>
+                        <text fill="#0038a8" font-size="21" font-weight="900" letter-spacing="2.5">
+                            <textPath href="#topArcLogin" startOffset="50%" text-anchor="middle">LIGHTHOUSE ENGLISH</textPath>
+                        </text>
+                        <text fill="#0038a8" font-size="21" font-weight="900" letter-spacing="2.2">
+                            <textPath href="#bottomArcLogin" startOffset="50%" text-anchor="middle">MS LINDA’S CLASS</textPath>
+                        </text>
+                        <polygon points="26,134 30,146 42,150 30,154 26,166 22,154 10,150 22,146" fill="#facc15"/>
+                        <polygon points="274,134 278,146 290,150 278,154 274,166 270,154 258,150 270,146" fill="#facc15"/>
+                        <circle cx="150" cy="106" r="46" fill="#facc15"/>
+                        <polygon points="150,58 134,78 166,78" fill="#ffffff" stroke="#0038a8" stroke-width="3.5" stroke-linejoin="round"/>
+                        <rect x="137" y="78" width="26" height="22" fill="#ffffff" stroke="#0038a8" stroke-width="3.5"/>
+                        <line x1="145" y1="78" x2="145" y2="100" stroke="#0038a8" stroke-width="2.5"/>
+                        <line x1="155" y1="78" x2="155" y2="100" stroke="#0038a8" stroke-width="2.5"/>
+                        <rect x="131" y="100" width="38" height="7" rx="3" fill="#ffffff" stroke="#0038a8" stroke-width="3.5"/>
+                        <line x1="126" y1="84" x2="110" y2="79" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="126" y1="92" x2="108" y2="92" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="126" y1="100" x2="111" y2="106" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="174" y1="84" x2="190" y2="79" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="174" y1="92" x2="192" y2="92" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="174" y1="100" x2="189" y2="106" stroke="#0038a8" stroke-width="3" stroke-linecap="round"/>
+                        <polygon points="136,107 164,107 167,133 133,133" fill="#ef1c1c" stroke="#0038a8" stroke-width="3.5"/>
+                        <polygon points="133,133 167,133 171,160 129,160" fill="#0038a8" stroke="#0038a8" stroke-width="3.5"/>
+                        <polygon points="129,160 171,160 175,188 125,188" fill="#ef1c1c" stroke="#0038a8" stroke-width="3.5"/>
+                        <path d="M84,116 Q93,110 98,118 Q103,110 112,116" fill="none" stroke="#0038a8" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M96,133 Q103,128 107,134 Q111,128 118,133" fill="none" stroke="#0038a8" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M184,126 Q192,120 197,127 Q202,120 210,126" fill="none" stroke="#0038a8" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M82,196 Q115,178 150,194 Q185,178 218,196 Q180,206 150,198 Q120,206 82,196 Z" fill="#0038a8"/>
+                        <path d="M96,208 Q130,195 150,206 Q175,195 204,208 Q170,216 150,210 Q125,216 96,208 Z" fill="#0284c7"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                Global Success 4 • Units 1–10
+            </span>
+            <h2 class="text-2xl font-black text-slate-800">Chào mừng con đến với lớp học!</h2>
+            <p class="text-slate-500 font-semibold text-sm mt-1 mb-5">Con hãy nhập họ và tên của mình để bắt đầu làm bài nhé</p>
+
+            <form onsubmit="handleStudentLogin(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm font-extrabold text-slate-700 mb-1.5">Họ và tên học sinh <span class="text-rose-500">*</span></label>
+                    <input type="text" id="studentNameInput" required placeholder="Ví dụ: Nguyễn Minh Anh"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 focus:border-blue-600 focus:outline-none font-bold text-slate-800 bg-sky-50/50 text-base">
+                </div>
+                <div>
+                    <label class="block text-sm font-extrabold text-slate-700 mb-1.5">Lớp (Không bắt buộc)</label>
+                    <input type="text" id="studentClassInput" placeholder="Ví dụ: 4A1"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-bold text-slate-800 bg-slate-50 text-base">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black py-3.5 rounded-2xl shadow-lg text-lg active:translate-y-0.5 transition mt-2">
+                    Bắt đầu làm bài 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HEADER CHÍNH -->
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-40 border-b-4 border-blue-600">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div ondblclick="openTeacherModal()" class="logo-trigger w-14 h-14 rounded-full bg-white border-2 border-blue-700 shadow-md flex-shrink-0 overflow-hidden p-0.5 flex items-center justify-center">
+                    <img src="Logo tròn Lien (1).png" alt="Lighthouse English Logo" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <svg viewBox="0 0 300 300" class="w-full h-full hidden">
+                        <circle cx="150" cy="150" r="144" fill="#ffffff" stroke="#0038a8" stroke-width="8"/>
+                        <circle cx="150" cy="150" r="98" fill="#ffffff" stroke="#0038a8" stroke-width="4"/>
+                        <defs>
+                            <path id="topArcNav" d="M 38,150 A 112,112 0 1,1 262,150" />
+                            <path id="bottomArcNav" d="M 32,155 A 118,118 0 0,0 268,155" />
+                        </defs>
+                        <text fill="#0038a8" font-size="21" font-weight="900" letter-spacing="2.2">
+                            <textPath href="#topArcNav" startOffset="50%" text-anchor="middle">LIGHTHOUSE ENGLISH</textPath>
+                        </text>
+                        <text fill="#0038a8" font-size="21" font-weight="900" letter-spacing="2">
+                            <textPath href="#bottomArcNav" startOffset="50%" text-anchor="middle">MS LINDA’S CLASS</textPath>
+                        </text>
+                        <polygon points="26,134 30,146 42,150 30,154 26,166 22,154 10,150 22,146" fill="#facc15"/>
+                        <polygon points="274,134 278,146 290,150 278,154 274,166 270,154 258,150 270,146" fill="#facc15"/>
+                        <circle cx="150" cy="106" r="46" fill="#facc15"/>
+                        <polygon points="150,58 134,78 166,78" fill="#ffffff" stroke="#0038a8" stroke-width="4"/>
+                        <rect x="137" y="78" width="26" height="22" fill="#ffffff" stroke="#0038a8" stroke-width="4"/>
+                        <rect x="131" y="100" width="38" height="7" rx="3" fill="#ffffff" stroke="#0038a8" stroke-width="4"/>
+                        <polygon points="136,107 164,107 167,133 133,133" fill="#ef1c1c" stroke="#0038a8" stroke-width="4"/>
+                        <polygon points="133,133 167,133 171,160 129,160" fill="#0038a8" stroke="#0038a8" stroke-width="4"/>
+                        <polygon points="129,160 171,160 175,188 125,188" fill="#ef1c1c" stroke="#0038a8" stroke-width="4"/>
+                        <path d="M82,196 Q115,178 150,194 Q185,178 218,196 Q180,206 150,198 Q120,206 82,196 Z" fill="#0038a8"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-0.5 rounded-full uppercase">Grade 4 • Test 16</span>
+                        <span id="studentBadge" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                            👤 Học viên: Chưa đăng nhập
+                        </span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-black text-slate-800 mt-0.5">Lighthouse English • Ms. Linda's Class</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <div class="bg-amber-50 border-2 border-amber-300 px-3 py-1.5 rounded-2xl flex items-center gap-2">
+                    <span class="text-lg">⭐</span>
+                    <div>
+                        <div class="text-[10px] font-bold text-amber-700 uppercase leading-none">Tiến độ</div>
+                        <div id="progressText" class="text-xs sm:text-sm font-black text-amber-900">0 / 77 câu</div>
+                    </div>
+                </div>
+                <button onclick="submitQuiz()" id="submitBtn" class="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black px-4 sm:px-5 py-2.5 rounded-2xl shadow-lg active:translate-y-0.5 transition text-sm">
+                    Nộp bài 🚀
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar border-t border-slate-100" id="partTabs"></div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="max-w-4xl mx-auto px-4 mt-6">
+        <div id="resultBanner" class="hidden mb-6 bg-white rounded-3xl p-6 border-4 border-emerald-400 shadow-xl text-center">
+            <div class="text-4xl mb-2">🎉🏆🎉</div>
+            <h2 class="text-2xl font-black text-slate-800">Chúc mừng <span id="resultStudentName" class="text-blue-600"></span> đã hoàn thành bài kiểm tra!</h2>
+            <p id="syncStatusText" class="text-slate-600 font-semibold mt-1">Kết quả của con đang được đồng bộ lên hệ thống của Ms. Linda...</p>
+            <div class="flex justify-center gap-4 my-4 flex-wrap">
+                <div class="bg-emerald-50 border-2 border-emerald-300 px-6 py-3 rounded-2xl">
+                    <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
+                    <div id="scoreCount" class="text-3xl font-black text-emerald-600">0 / 77</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-300 px-6 py-3 rounded-2xl">
+                    <div class="text-xs font-bold text-amber-700 uppercase">Điểm số (Thang 10)</div>
+                    <div id="scoreTen" class="text-3xl font-black text-amber-600">0.0</div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 flex-wrap">
+                <button onclick="resetQuiz()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl shadow transition">
+                    🔄 Làm lại bài
+                </button>
+                <button onclick="switchStudent()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl shadow transition">
+                    👤 Đổi học sinh khác
+                </button>
+            </div>
+        </div>
+
+        <div id="partContainer"></div>
+
+        <div class="mt-8 flex justify-between items-center">
+            <button id="prevPartBtn" onclick="changePart(-1)" class="bg-white hover:bg-slate-50 text-slate-700 font-extrabold px-5 py-3 rounded-2xl border-2 border-slate-300 btn-3d disabled:opacity-40">
+                ⬅️ Part trước
+            </button>
+            <button id="nextPartBtn" onclick="changePart(1)" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-6 py-3 rounded-2xl border-2 border-sky-600 shadow-md transition">
+                Part tiếp theo ➡️
+            </button>
+        </div>
+    </main>
+
+    <!-- MODAL PHÓNG TO TRANH -->
+    <div id="zoomModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" onclick="closeZoom()">
+        <div class="bg-white rounded-3xl p-4 max-w-2xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeZoom()" class="absolute -top-3 -right-3 bg-rose-500 text-white w-9 h-9 rounded-full font-black shadow-lg">✕</button>
+            <img id="zoomImg" src="" alt="Phóng to" class="w-full max-h-[75vh] object-contain rounded-2xl">
+            <p id="zoomCaption" class="mt-3 font-extrabold text-slate-700 text-center"></p>
+        </div>
+    </div>
+
+    <!-- MODAL BẢNG TỔNG HỢP KẾT QUẢ BÍ MẬT DÀNH CHO GIÁO VIÊN -->
+    <div id="teacherModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="closeTeacherModal()">
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-blue-600 max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+            <div class="bg-blue-700 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">📊</span>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black">Bảng Tổng Hợp Kết Quả Học Viên (Grade 4 - Test 16)</h3>
+                        <p class="text-xs text-blue-200 font-semibold">Khu vực dành riêng cho giáo viên • Lighthouse English - Ms. Linda's Class</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="bg-white/20 hover:bg-white/30 text-white w-9 h-9 rounded-full font-black transition">✕</button>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="text-sm font-bold text-slate-600">
+                        Tổng số lượt nộp bài: <span id="totalSubmissionsCount" class="text-blue-700 font-black text-base">0</span>
+                        <span id="cloudSourceBadge" class="ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Đang tải...</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="exportResultsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl shadow transition">
+                            📥 Xuất file Excel (CSV)
+                        </button>
+                        <button onclick="clearAllResults()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition">
+                            🗑️ Xóa lịch sử
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border-2 border-slate-200 rounded-2xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm uppercase border-b-2 border-slate-200">
+                                <th class="py-3 px-4 font-black">STT</th>
+                                <th class="py-3 px-4 font-black">Họ và tên học sinh</th>
+                                <th class="py-3 px-4 font-black">Lớp</th>
+                                <th class="py-3 px-4 font-black text-center">Số câu đúng</th>
+                                <th class="py-3 px-4 font-black text-center">Điểm (Hệ 10)</th>
+                                <th class="py-3 px-4 font-black">Thời gian nộp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody" class="divide-y divide-slate-100 text-sm font-semibold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module đồng bộ kết quả qua Supabase -->
+    <script src="../shared/supabase-quiz.js"></script>
+
+    <script>
+        const TEST_ID = "test16";
+        const TOTAL_QUESTIONS = 77;
+        const GITHUB_BASE = "https://lientran24d-cloud.github.io/test/test16/";
+        const STORAGE_KEY = "lighthouse_grade4_test16_results";
+
+        function assetUrl(fileName) {
+            return GITHUB_BASE + encodeURIComponent(fileName);
+        }
+
+        const PART3_PICTURES = [
+            {
+                key: "A",
+                label: "A. Farm",
+                img: assetUrl("16.3.A.jpg"),
+                fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#dcfce7"/><polygon points="22,46 52,24 82,46 82,74 22,74" fill="#fef08a" stroke="#854d0e" stroke-width="2"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#14532d">A. Farm</text></svg>`
+            },
+            {
+                key: "B",
+                label: "B. School",
+                img: assetUrl("16.3.B.jpg"),
+                fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#e0f2fe"/><rect x="30" y="34" width="60" height="40" fill="#fff" stroke="#0369a1" stroke-width="2"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#0c4a6e">B. School</text></svg>`
+            },
+            {
+                key: "C",
+                label: "C. Tokyo",
+                img: assetUrl("16.3.C.jpg"),
+                fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#fef3c7"/><polygon points="35,72 60,26 85,72" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#78350f">C. Tokyo</text></svg>`
+            },
+            {
+                key: "D",
+                label: "D. Badminton",
+                img: assetUrl("16.3.D.jpg"),
+                fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#f0fdf4"/><circle cx="46" cy="34" r="9" fill="#fed7aa" stroke="#166534" stroke-width="1.5"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#14532d">D. Badminton</text></svg>`
+            },
+            {
+                key: "E",
+                label: "E. Singing",
+                img: assetUrl("16.3.E.jpg"),
+                fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#fdf2f8"/><circle cx="56" cy="34" r="9" fill="#fed7aa" stroke="#be185d" stroke-width="1.5"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#831843">E. Singing</text></svg>`
+            }
+        ];
+
+        const CLASSIFY_WORDS = [
+            "Britain", "Australia", "Japan", "Singapore", "Viet Nam",
+            "Monday", "Tuesday", "Friday", "Saturday", "Sunday",
+            "Art", "English", "Maths", "Music", "Science"
+        ];
+
+        const CLASSIFY_GROUPS = [
+            { key: "COUNTRIES", title: "COUNTRIES (Các nước)" },
+            { key: "DAYS", title: "DAYS (Các thứ trong tuần)" },
+            { key: "SUBJECTS", title: "SUBJECTS (Các môn học)" }
+        ];
+
+        const CLASSIFY_ANSWER_KEY = {
+            "Britain": "COUNTRIES",
+            "Australia": "COUNTRIES",
+            "Japan": "COUNTRIES",
+            "Singapore": "COUNTRIES",
+            "Viet Nam": "COUNTRIES",
+            "Monday": "DAYS",
+            "Tuesday": "DAYS",
+            "Friday": "DAYS",
+            "Saturday": "DAYS",
+            "Sunday": "DAYS",
+            "Art": "SUBJECTS",
+            "English": "SUBJECTS",
+            "Maths": "SUBJECTS",
+            "Music": "SUBJECTS",
+            "Science": "SUBJECTS"
+        };
+
+        const PART9_BANK = [
+            "Australia", "Sunday", "April", "swim", "city", "Music", "nine", "computer room"
+        ];
+
+        const QUIZ_DATA = [
+            {
+                part: 1,
+                title: "A.1. Listen and write (10 câu)",
+                subtitle: "Nghe và viết từ/cụm từ đúng vào mỗi ô trống (Câu 1 – 10)",
+                audioPrimary: assetUrl("listening1.mp3"),
+                fallbackScript: "Listening 1. Listen and write. 1. Australia. 2. dinner. 3. Sunday. 4. lemonade. 5. ride a bike. 6. city. 7. English. 8. painter. 9. badminton. 10. Tokyo.",
+                questions: [
+                    { id: 1, type: "fill_word", prompt: "Question 1 (Bài 1 - câu 1).", correct: "Australia", accept: ["australia"], explanation: "Theo đáp án phần nghe 1 câu 1: 'Australia'." },
+                    { id: 2, type: "fill_word", prompt: "Question 2 (Bài 1 - câu 2).", correct: "dinner", accept: ["dinner"], explanation: "Theo đáp án phần nghe 1 câu 2: 'dinner'." },
+                    { id: 3, type: "fill_word", prompt: "Question 3 (Bài 1 - câu 3).", correct: "Sunday", accept: ["sunday"], explanation: "Theo đáp án phần nghe 1 câu 3: 'Sunday'." },
+                    { id: 4, type: "fill_word", prompt: "Question 4 (Bài 1 - câu 4).", correct: "lemonade", accept: ["lemonade"], explanation: "Theo đáp án phần nghe 1 câu 4: 'lemonade'." },
+                    { id: 5, type: "fill_word", prompt: "Question 5 (Bài 1 - câu 5).", correct: "ride a bike", accept: ["ride a bike"], explanation: "Theo đáp án phần nghe 1 câu 5: 'ride a bike'." },
+                    { id: 6, type: "fill_word", prompt: "Question 6 (Bài 1 - câu 6).", correct: "city", accept: ["city"], explanation: "Theo đáp án phần nghe 1 câu 6: 'city'." },
+                    { id: 7, type: "fill_word", prompt: "Question 7 (Bài 1 - câu 7).", correct: "English", accept: ["english"], explanation: "Theo đáp án phần nghe 1 câu 7: 'English'." },
+                    { id: 8, type: "fill_word", prompt: "Question 8 (Bài 1 - câu 8).", correct: "painter", accept: ["painter"], explanation: "Theo đáp án phần nghe 1 câu 8: 'painter'." },
+                    { id: 9, type: "fill_word", prompt: "Question 9 (Bài 1 - câu 9).", correct: "badminton", accept: ["badminton"], explanation: "Theo đáp án phần nghe 1 câu 9: 'badminton'." },
+                    { id: 10, type: "fill_word", prompt: "Question 10 (Bài 1 - câu 10).", correct: "Tokyo", accept: ["tokyo"], explanation: "Theo đáp án phần nghe 1 câu 10: 'Tokyo'." }
+                ]
+            },
+            {
+                part: 2,
+                title: "A.2. Listen and tick (✓) A, B or C (5 câu)",
+                subtitle: "Nghe và chọn đáp án đúng A, B hoặc C (Câu 11 – 15)",
+                audioPrimary: assetUrl("listening2.mp3"),
+                fallbackScript: "Listening 2. Listen and tick. 1. Where is Ben from? He is from Australia. 2. What time does Lucy get up? She gets up at seven o'clock. 3. When is Anna's birthday? Her birthday is in July. 4. What can Tom do? He can draw. 5. Where was Mai last weekend? She was on the beach last weekend.",
+                questions: [
+                    { id: 11, type: "mcq", prompt: "Question 11 (Bài 2 - câu 1).", options: [{ key: "A", text: "A. Britain" }, { key: "B", text: "B. Australia" }, { key: "C", text: "C. Singapore" }], correct: "B", explanation: "Ben đến từ Australia (đáp án B)." },
+                    { id: 12, type: "mcq", prompt: "Question 12 (Bài 2 - câu 2).", options: [{ key: "A", text: "A. 6:30" }, { key: "B", text: "B. 7:00" }, { key: "C", text: "C. 7:30" }], correct: "B", explanation: "Lucy dậy lúc 7:00 / seven o'clock (đáp án B)." },
+                    { id: 13, type: "mcq", prompt: "Question 13 (Bài 2 - câu 3).", options: [{ key: "A", text: "A. April" }, { key: "B", text: "B. July" }, { key: "C", text: "C. December" }], correct: "B", explanation: "Sinh nhật của Anna vào tháng 7 / July (đáp án B)." },
+                    { id: 14, type: "mcq", prompt: "Question 14 (Bài 2 - câu 4).", options: [{ key: "A", text: "A. sing" }, { key: "B", text: "B. swim" }, { key: "C", text: "C. draw" }], correct: "C", explanation: "Tom có thể vẽ / draw (đáp án C)." },
+                    { id: 15, type: "mcq", prompt: "Question 15 (Bài 2 - câu 5).", options: [{ key: "A", text: "A. at the zoo" }, { key: "B", text: "B. at the campsite" }, { key: "C", text: "C. on the beach" }], correct: "C", explanation: "Cuối tuần trước Mai ở trên bãi biển / on the beach (đáp án C)." }
+                ]
+            },
+            {
+                part: 3,
+                title: "A.3. Listen and number (5 tranh A – E)",
+                subtitle: "Nghe và chọn số thứ tự (1, 2, 3, 4 hoặc 5) tương ứng với mỗi bức tranh A – E (Câu 16 – 20)",
+                audioPrimary: assetUrl("listening3.mp3"),
+                isPart3Gallery: true,
+                fallbackScript: "Listening 3. Listen and number. 1. This is a farm. There are many animals here. 2. Why do you like Music? Because I want to be a singer. 3. Where is your school? It's in the town. 4. Where was Mai last summer? She was in Tokyo. 5. What do you do on Sports Day? I play badminton.",
+                questions: [
+                    { id: 16, type: "num_15", prompt: "Question 16. Picture A (16.3.A.jpg) — Số mấy?", correct: "4", explanation: "Theo đáp án: A-4." },
+                    { id: 17, type: "num_15", prompt: "Question 17. Picture B (16.3.B.jpg) — Số mấy?", correct: "1", explanation: "Theo đáp án: B-1." },
+                    { id: 18, type: "num_15", prompt: "Question 18. Picture C (16.3.C.jpg) — Số mấy?", correct: "3", explanation: "Theo đáp án: C-3." },
+                    { id: 19, type: "num_15", prompt: "Question 19. Picture D (16.3.D.jpg) — Số mấy?", correct: "5", explanation: "Theo đáp án: D-5." },
+                    { id: 20, type: "num_15", prompt: "Question 20. Picture E (16.3.E.jpg) — Số mấy?", correct: "2", explanation: "Theo đáp án: E-2." }
+                ]
+            },
+            {
+                part: 4,
+                title: "A.4. Listen and complete (5 chỗ trống)",
+                subtitle: "Nghe đoạn giới thiệu của Ben và điền từ vào chỗ trống (1) – (5) (Câu 21 – 25)",
+                audioPrimary: assetUrl("listening4.mp3"),
+                passage: [
+                    { speaker: "Ben", text: "Hello! My name is Ben. I am from <span class='px-2 py-0.5 bg-amber-200 rounded-lg font-black text-amber-900'>(1) ________</span>. I go to school at <span class='px-2 py-0.5 bg-amber-200 rounded-lg font-black text-amber-900'>(2) ________</span> every morning. My birthday is in <span class='px-2 py-0.5 bg-amber-200 rounded-lg font-black text-amber-900'>(3) ________</span>. My favourite subject is <span class='px-2 py-0.5 bg-amber-200 rounded-lg font-black text-amber-900'>(4) ________</span>. Last summer, I was in <span class='px-2 py-0.5 bg-amber-200 rounded-lg font-black text-amber-900'>(5) ________</span>." }
+                ],
+                fallbackScript: "Hello! My name is Ben. I am ten years old and I am from Singapore. I go to school at seven thirty every morning. My birthday is in December. My favourite subject is Art because I like drawing pictures. Last summer, I was in Tokyo with my family.",
+                questions: [
+                    { id: 21, type: "fill_word", prompt: "Question 21. Chỗ trống (1) — I am from ________:", correct: "Singapore", accept: ["singapore"], explanation: "Ben đến từ Singapore." },
+                    { id: 22, type: "fill_word", prompt: "Question 22. Chỗ trống (2) — at ________ every morning:", correct: "seven thirty", accept: ["seven thirty", "7:30", "7.30"], explanation: "Ben đi học lúc seven thirty (7:30)." },
+                    { id: 23, type: "fill_word", prompt: "Question 23. Chỗ trống (3) — My birthday is in ________:", correct: "December", accept: ["december"], explanation: "Sinh nhật của Ben vào tháng December." },
+                    { id: 24, type: "fill_word", prompt: "Question 24. Chỗ trống (4) — My favourite subject is ________:", correct: "Art", accept: ["art"], explanation: "Môn học yêu thích của Ben là Art." },
+                    { id: 25, type: "fill_word", prompt: "Question 25. Chỗ trống (5) — Last summer, I was in ________:", correct: "Tokyo", accept: ["tokyo"], explanation: "Mùa hè năm ngoái Ben ở Tokyo." }
+                ]
+            },
+            {
+                part: 5,
+                title: "B.5. Odd one out (8 câu)",
+                subtitle: "Chọn từ khác loại A, B, C hoặc D (Câu 26 – 33)",
+                questions: [
+                    { id: 26, type: "mcq", prompt: "Question 26 (Bài 5 - câu 1).", options: [{ key: "A", text: "A. Tuesday" }, { key: "B", text: "B. Saturday" }, { key: "C", text: "C. August" }, { key: "D", text: "D. Thursday" }], correct: "C", explanation: "Tuesday, Saturday, Thursday là thứ trong tuần; August là tháng nên chọn C." },
+                    { id: 27, type: "mcq", prompt: "Question 27 (Bài 5 - câu 2).", options: [{ key: "A", text: "A. Singapore" }, { key: "B", text: "B. lemonade" }, { key: "C", text: "C. Britain" }, { key: "D", text: "D. Australia" }], correct: "B", explanation: "Singapore, Britain, Australia là tên nước; lemonade là đồ uống nên chọn B." },
+                    { id: 28, type: "mcq", prompt: "Question 28 (Bài 5 - câu 3).", options: [{ key: "A", text: "A. cook" }, { key: "B", text: "B. swim" }, { key: "C", text: "C. ride a bike" }, { key: "D", text: "D. January" }], correct: "D", explanation: "cook, swim, ride a bike là hoạt động; January là tháng nên chọn D." },
+                    { id: 29, type: "mcq", prompt: "Question 29 (Bài 5 - câu 4).", options: [{ key: "A", text: "A. chips" }, { key: "B", text: "B. pizza" }, { key: "C", text: "C. Monday" }, { key: "D", text: "D. sandwich" }], correct: "C", explanation: "chips, pizza, sandwich là đồ ăn; Monday là thứ trong tuần nên chọn C." },
+                    { id: 30, type: "mcq", prompt: "Question 30 (Bài 5 - câu 5).", options: [{ key: "A", text: "A. town" }, { key: "B", text: "B. village" }, { key: "C", text: "C. city" }, { key: "D", text: "D. badminton" }], correct: "D", explanation: "town, village, city là nơi chốn; badminton là môn thể thao nên chọn D." },
+                    { id: 31, type: "mcq", prompt: "Question 31 (Bài 5 - câu 6).", options: [{ key: "A", text: "A. PE" }, { key: "B", text: "B. campsite" }, { key: "C", text: "C. Art" }, { key: "D", text: "D. Music" }], correct: "B", explanation: "PE, Art, Music là môn học; campsite là khu cắm trại nên chọn B." },
+                    { id: 32, type: "mcq", prompt: "Question 32 (Bài 5 - câu 7).", options: [{ key: "A", text: "A. singer" }, { key: "B", text: "B. painter" }, { key: "C", text: "C. Friday" }, { key: "D", text: "D. teacher" }], correct: "C", explanation: "singer, painter, teacher là nghề nghiệp; Friday là thứ trong tuần nên chọn C." },
+                    { id: 33, type: "mcq", prompt: "Question 33 (Bài 5 - câu 8).", options: [{ key: "A", text: "A. football" }, { key: "B", text: "B. playground" }, { key: "C", text: "C. basketball" }, { key: "D", text: "D. volleyball" }], correct: "B", explanation: "football, basketball, volleyball là môn thể thao; playground là sân chơi nên chọn B." }
+                ]
+            },
+            {
+                part: 6,
+                title: "B.6. Choose the correct answer A, B, C or D (10 câu)",
+                subtitle: "Chọn đáp án đúng nhất hoàn thành câu (Câu 34 – 43)",
+                questions: [
+                    { id: 34, type: "mcq", prompt: "Question 34 (Bài 6 - câu 1). Where ______ Ben from?", options: [{ key: "A", text: "A. am" }, { key: "B", text: "B. are" }, { key: "C", text: "C. is" }, { key: "D", text: "D. be" }], correct: "C", explanation: "Chủ ngữ số ít 'Ben' đi với 'is': 'Where is Ben from?'." },
+                    { id: 35, type: "mcq", prompt: "Question 35 (Bài 6 - câu 2). What time ______ Lucy go to bed?", options: [{ key: "A", text: "A. do" }, { key: "B", text: "B. does" }, { key: "C", text: "C. is" }, { key: "D", text: "D. are" }], correct: "B", explanation: "Chủ ngữ số ít 'Lucy' với động từ thường 'go' dùng trợ động từ 'does'." },
+                    { id: 36, type: "mcq", prompt: "Question 36 (Bài 6 - câu 3). We have English ______ Mondays.", options: [{ key: "A", text: "A. at" }, { key: "B", text: "B. in" }, { key: "C", text: "C. on" }, { key: "D", text: "D. from" }], correct: "C", explanation: "Trước thứ trong tuần 'Mondays' dùng giới từ 'on'." },
+                    { id: 37, type: "mcq", prompt: "Question 37 (Bài 6 - câu 4). What ______ you do on Sundays?", options: [{ key: "A", text: "A. do" }, { key: "B", text: "B. does" }, { key: "C", text: "C. is" }, { key: "D", text: "D. are" }], correct: "A", explanation: "Chủ ngữ 'you' với động từ 'do' dùng trợ động từ 'do'." },
+                    { id: 38, type: "mcq", prompt: "Question 38 (Bài 6 - câu 5). When ______ your birthday?", options: [{ key: "A", text: "A. am" }, { key: "B", text: "B. is" }, { key: "C", text: "C. are" }, { key: "D", text: "D. be" }], correct: "B", explanation: "'your birthday' là danh từ số ít nên dùng 'is'." },
+                    { id: 39, type: "mcq", prompt: "Question 39 (Bài 6 - câu 6). He can ______ a bike.", options: [{ key: "A", text: "A. rides" }, { key: "B", text: "B. ride" }, { key: "C", text: "C. riding" }, { key: "D", text: "D. rode" }], correct: "B", explanation: "Sau 'can' là động từ nguyên thể 'ride'." },
+                    { id: 40, type: "mcq", prompt: "Question 40 (Bài 6 - câu 7). How many buildings ______ there at your school?", options: [{ key: "A", text: "A. is" }, { key: "B", text: "B. are" }, { key: "C", text: "C. am" }, { key: "D", text: "D. be" }], correct: "B", explanation: "'buildings' là danh từ số nhiều nên dùng 'are'." },
+                    { id: 41, type: "mcq", prompt: "Question 41 (Bài 6 - câu 8). What subject ______ she have today?", options: [{ key: "A", text: "A. do" }, { key: "B", text: "B. does" }, { key: "C", text: "C. is" }, { key: "D", text: "D. are" }], correct: "B", explanation: "Chủ ngữ số ít 'she' với động từ 'have' dùng trợ động từ 'does'." },
+                    { id: 42, type: "mcq", prompt: "Question 42 (Bài 6 - câu 9). Because I want to be ______ painter.", options: [{ key: "A", text: "A. a" }, { key: "B", text: "B. an" }, { key: "C", text: "C. the" }, { key: "D", text: "D. some" }], correct: "A", explanation: "Nghề nghiệp số ít bắt đầu bằng phụ âm 'p' dùng mạo từ 'a'." },
+                    { id: 43, type: "mcq", prompt: "Question 43 (Bài 6 - câu 10). I ______ at the zoo yesterday.", options: [{ key: "A", text: "A. am" }, { key: "B", text: "B. were" }, { key: "C", text: "C. was" }, { key: "D", text: "D. is" }], correct: "C", explanation: "Có 'yesterday' (quá khứ đơn) với chủ ngữ 'I' dùng 'was'." }
+                ]
+            },
+            {
+                part: 7,
+                title: "B.7. Read and match (6 câu)",
+                subtitle: "Chọn đáp án A – F tương ứng với mỗi câu hỏi 1 – 6 (Câu 44 – 49)",
+                passage: [
+                    { speaker: "Cột đáp án A – F", text: "<b>A.</b> It’s Art. &nbsp;|&nbsp; <b>B.</b> In July. &nbsp;|&nbsp; <b>C.</b> I’m from Singapore. &nbsp;|&nbsp; <b>D.</b> At seven thirty. &nbsp;|&nbsp; <b>E.</b> She can dance. &nbsp;|&nbsp; <b>F.</b> He was at the zoo." }
+                ],
+                questions: [
+                    { id: 44, type: "mcq", prompt: "Question 44 (1. Where are you from?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "C", explanation: "1 nối với C (I’m from Singapore.)." },
+                    { id: 45, type: "mcq", prompt: "Question 45 (2. What time do you go to school?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "D", explanation: "2 nối với D (At seven thirty.)." },
+                    { id: 46, type: "mcq", prompt: "Question 46 (3. When’s your Sports Day?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "B", explanation: "3 nối với B (In July.)." },
+                    { id: 47, type: "mcq", prompt: "Question 47 (4. What can she do?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "E", explanation: "4 nối với E (She can dance.)." },
+                    { id: 48, type: "mcq", prompt: "Question 48 (5. What’s her favourite subject?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "A", explanation: "5 nối với A (It’s Art.)." },
+                    { id: 49, type: "mcq", prompt: "Question 49 (6. Where was he yesterday?)", options: [{ key: "A", text: "A. It’s Art." }, { key: "B", text: "B. In July." }, { key: "C", text: "C. I’m from Singapore." }, { key: "D", text: "D. At seven thirty." }, { key: "E", text: "E. She can dance." }, { key: "F", text: "F. He was at the zoo." }], correct: "F", explanation: "6 nối với F (He was at the zoo.)." }
+                ]
+            },
+            {
+                part: 8,
+                title: "C.8. Reorder the words (8 câu)",
+                subtitle: "Bấm vào các thẻ từ để xếp thành câu hoàn chỉnh (Câu 50 – 57)",
+                questions: [
+                    { id: 50, type: "reorder", prompt: "Question 50 (Bài 8 - câu 1). from / are / Where / they / ?", words: ["from", "are", "Where", "they", "?"], correct: "Where are they from?", explanation: "Where are they from?" },
+                    { id: 51, type: "reorder", prompt: "Question 51 (Bài 8 - câu 2). goes to bed / at nine / Lucy / .", words: ["goes to bed", "at nine", "Lucy", "."], correct: "Lucy goes to bed at nine.", explanation: "Lucy goes to bed at nine." },
+                    { id: 52, type: "reorder", prompt: "Question 52 (Bài 8 - câu 3). on Sundays / he / What / does / do / ?", words: ["on Sundays", "he", "What", "does", "do", "?"], correct: "What does he do on Sundays?", explanation: "What does he do on Sundays?" },
+                    { id: 53, type: "reorder", prompt: "Question 53 (Bài 8 - câu 4). birthday / in / His / is / April / .", words: ["birthday", "in", "His", "is", "April", "."], correct: "His birthday is in April.", explanation: "His birthday is in April." },
+                    { id: 54, type: "reorder", prompt: "Question 54 (Bài 8 - câu 5). swim / can / Peter / .", words: ["swim", "can", "Peter", "."], correct: "Peter can swim.", explanation: "Peter can swim." },
+                    { id: 55, type: "reorder", prompt: "Question 55 (Bài 8 - câu 6). many / are / How / buildings / there / ?", words: ["many", "are", "How", "buildings", "there", "?"], correct: "How many buildings are there?", explanation: "How many buildings are there?" },
+                    { id: 56, type: "reorder", prompt: "Question 56 (Bài 8 - câu 7). favourite / is / Her / Art / subject / .", words: ["favourite", "is", "Her", "Art", "subject", "."], correct: "Her favourite subject is Art.", explanation: "Her favourite subject is Art." },
+                    { id: 57, type: "reorder", prompt: "Question 57 (Bài 8 - câu 8). yesterday / was / at the zoo / He / .", words: ["yesterday", "was", "at the zoo", "He", "."], correct: "He was at the zoo yesterday.", explanation: "He was at the zoo yesterday." }
+                ]
+            },
+            {
+                part: 9,
+                title: "C.9. Fill in the blanks (8 câu)",
+                subtitle: "Chọn từ trong khung điền vào chỗ trống (Câu 58 – 65)",
+                wordBank: PART9_BANK,
+                questions: [
+                    { id: 58, type: "bank_select", prompt: "Question 58 (1). I am from ________.", correct: "Australia", explanation: "Điền 'Australia'." },
+                    { id: 59, type: "bank_select", prompt: "Question 59 (2). Today is ________.", correct: "Sunday", explanation: "Điền 'Sunday'." },
+                    { id: 60, type: "bank_select", prompt: "Question 60 (3). My birthday is in ________.", correct: "April", explanation: "Điền 'April'." },
+                    { id: 61, type: "bank_select", prompt: "Question 61 (4). I can ________.", correct: "swim", explanation: "Điền 'swim'." },
+                    { id: 62, type: "bank_select", prompt: "Question 62 (5). My school is in the ________.", correct: "city", explanation: "Điền 'city'." },
+                    { id: 63, type: "bank_select", prompt: "Question 63 (6). My favourite subject is ________.", correct: "Music", explanation: "Điền 'Music'." },
+                    { id: 64, type: "bank_select", prompt: "Question 64 (7). I go to bed at ________ o'clock.", correct: "nine", explanation: "Điền 'nine'." },
+                    { id: 65, type: "bank_select", prompt: "Question 65 (8). There is a ________ at my school.", correct: "computer room", explanation: "Điền 'computer room'." }
+                ]
+            },
+            {
+                part: 10,
+                title: "C.10. Classify the words (15 từ)",
+                subtitle: "Phân loại 15 từ vào đúng 3 nhóm: COUNTRIES, DAYS, SUBJECTS (Câu 66 – 80)",
+                isClassifyPart: true,
+                questions: CLASSIFY_WORDS.map((word, idx) => ({
+                    id: 66 + idx,
+                    type: "classify",
+                    word: word,
+                    prompt: `Question ${66 + idx}. Từ "${word}" thuộc nhóm nào?`,
+                    correct: CLASSIFY_ANSWER_KEY[word],
+                    explanation: `"${word}" thuộc nhóm ${CLASSIFY_ANSWER_KEY[word]}.`
+                }))
+            },
+            {
+                part: 11,
+                title: "D.11. Read and tick True (T) or False (F) (5 câu)",
+                subtitle: "Đọc đoạn văn của Peter và chọn T hoặc F (Câu 81 – 85)",
+                passage: [
+                    { speaker: "Peter", text: "Hello! I’m Peter. I’m ten years old and I’m from Singapore. My school is in the village. There are two buildings, a computer room and a playground. I get up at six thirty every day. On Fridays, I play football after school. My favourite subject is PE because I want to be a PE teacher. Last weekend, I was at the campsite with my family." }
+                ],
+                questions: [
+                    { id: 81, type: "tf", prompt: "Question 81 (1). Peter is ten years old.", correct: "True", explanation: "Peter 10 tuổi ('I’m ten years old') -> True." },
+                    { id: 82, type: "tf", prompt: "Question 82 (2). He is from Japan.", correct: "False", explanation: "Peter đến từ Singapore, không phải Japan -> False." },
+                    { id: 83, type: "tf", prompt: "Question 83 (3). His school is in the village.", correct: "True", explanation: "Trường của Peter ở trong làng ('in the village') -> True." },
+                    { id: 84, type: "tf", prompt: "Question 84 (4). His favourite subject is PE.", correct: "True", explanation: "Môn yêu thích của Peter là PE -> True." },
+                    { id: 85, type: "tf", prompt: "Question 85 (5). Last weekend, he was at the zoo.", correct: "False", explanation: "Cuối tuần trước Peter ở khu cắm trại ('at the campsite'), không phải ở sở thú -> False." }
+                ]
+            },
+            {
+                part: 12,
+                title: "D.12. Read and answer (5 câu)",
+                subtitle: "Dựa vào đoạn văn của Peter, viết câu trả lời đầy đủ (Câu 86 – 90)",
+                passage: [
+                    { speaker: "Peter", text: "Hello! I’m Peter. I’m ten years old and I’m from Singapore. My school is in the village. There are two buildings, a computer room and a playground. I get up at six thirty every day. On Fridays, I play football after school. My favourite subject is PE because I want to be a PE teacher. Last weekend, I was at the campsite with my family." }
+                ],
+                questions: [
+                    { id: 86, type: "open_answer", prompt: "Question 86 (1). How old is Peter?", correct: "He is ten years old.", keywords: ["ten"], explanation: "He is ten years old." },
+                    { id: 87, type: "open_answer", prompt: "Question 87 (2). Where is he from?", correct: "He is from Singapore.", keywords: ["singapore"], explanation: "He is from Singapore." },
+                    { id: 88, type: "open_answer", prompt: "Question 88 (3). Where is his school?", correct: "It is in the village.", keywords: ["village"], explanation: "It is in the village." },
+                    { id: 89, type: "open_answer", prompt: "Question 89 (4). What is his favourite subject?", correct: "His favourite subject is PE.", keywords: ["pe"], explanation: "His favourite subject is PE." },
+                    { id: 90, type: "open_answer", prompt: "Question 90 (5). Where was he last weekend?", correct: "He was at the campsite.", keywords: ["campsite"], explanation: "He was at the campsite." }
+                ]
+            },
+            {
+                part: 13,
+                title: "D.13. Answer about yourself (5 câu)",
+                subtitle: "Trả lời câu hỏi về bản thân con bằng mẫu câu đúng ngữ pháp (Câu 91 – 95)",
+                questions: [
+                    { id: 91, type: "open_answer", prompt: "Question 91 (1). What time do you go to school?", correct: "I go to school at seven o'clock.", keywords: ["go to school", "at"], explanation: "Mẫu câu: I go to school at + giờ (ví dụ: I go to school at seven o'clock.)." },
+                    { id: 92, type: "open_answer", prompt: "Question 92 (2). What do you do on Sundays?", correct: "I play football on Sundays.", keywords: ["i ", "on sundays", "sunday"], explanation: "Mẫu câu: I + hoạt động + on Sundays (ví dụ: I play football on Sundays.)." },
+                    { id: 93, type: "open_answer", prompt: "Question 93 (3). What is your favourite subject?", correct: "My favourite subject is English.", keywords: ["favourite subject", "is "], explanation: "Mẫu câu: My favourite subject is + môn học (ví dụ: My favourite subject is English.)." },
+                    { id: 94, type: "open_answer", prompt: "Question 94 (4). When is your Sports Day?", correct: "It is in March.", keywords: ["in "], explanation: "Mẫu câu: It is in + tháng (ví dụ: It is in March.)." },
+                    { id: 95, type: "open_answer", prompt: "Question 95 (5). Where were you last summer?", correct: "I was at the beach last summer.", keywords: ["was "], explanation: "Mẫu câu quá khứ: I was at/in + địa điểm (ví dụ: I was at the beach last summer.)." }
+                ]
+            }
+        ];
+
+        let currentStudent = { name: "", className: "" };
+        let currentPartIdx = 0;
+        let userAnswers = {};
+        let isSubmitted = false;
+        let cachedTeacherResults = [];
+
+        function init() {
+            renderTabs();
+            renderPart();
+            updateProgress();
+        }
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById("studentNameInput").value.trim();
+            const classVal = document.getElementById("studentClassInput").value.trim();
+            if (!nameVal) return;
+
+            currentStudent = { name: nameVal, className: classVal || "Lớp 4" };
+            document.getElementById("studentBadge").textContent = `👤 ${currentStudent.name} (${currentStudent.className})`;
+            document.getElementById("loginScreen").classList.add("hidden");
+            playClickSound();
+        }
+
+        function switchStudent() {
+            resetQuiz();
+            document.getElementById("studentNameInput").value = "";
+            document.getElementById("loginScreen").classList.remove("hidden");
+        }
+
+        function getStudentDisplayName() {
+            const fullName = (currentStudent.name || "").trim();
+            if (!fullName) return "con";
+            const parts = fullName.split(/\s+/);
+            return parts[parts.length - 1];
+        }
+
+        function renderExplanationBox(q, isCorrect) {
+            if (!isSubmitted || isCorrect || !q.explanation) return "";
+            const studentCallName = getStudentDisplayName();
+            return `
+                <div class="mt-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
+                    <div class="font-black text-amber-900 mb-1">
+                        💡 Cô Linda chào ${escapeHtml(studentCallName)}, ở câu này con đã làm sai rồi!
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-emerald-700">Đáp án mẫu / đúng: ${escapeHtml(String(q.correct))}.</span>
+                        <span> ${escapeHtml(q.explanation)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function readLocalResults() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        }
+
+        function writeLocalResults(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        async function saveStudentResult(correctCount, scoreTen) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + " - " + now.toLocaleDateString('vi-VN');
+            const record = {
+                name: currentStudent.name || "Học sinh ẩn danh",
+                className: currentStudent.className || "Lớp 4",
+                correct: correctCount,
+                total: TOTAL_QUESTIONS,
+                score: scoreTen,
+                submittedAt: timeStr
+            };
+
+            const localList = readLocalResults();
+            localList.unshift(record);
+            writeLocalResults(localList);
+
+            const statusEl = document.getElementById("syncStatusText");
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.saveResult === "function") {
+                const saved = await window.LighthouseQuizCloud.saveResult({ testId: TEST_ID, ...record });
+                if (statusEl) {
+                    statusEl.textContent = saved
+                        ? "Kết quả của con đã được đồng bộ lên Supabase của Ms. Linda!"
+                        : "Kết quả đã lưu trên máy (chưa đồng bộ được lên Supabase, cô kiểm tra lại key nhé).";
+                }
+            } else if (statusEl) {
+                statusEl.textContent = "Kết quả của con đã được lưu vào hệ thống của Ms. Linda:";
+            }
+        }
+
+        async function openTeacherModal() {
+            document.getElementById("teacherModal").classList.remove("hidden");
+            const badge = document.getElementById("cloudSourceBadge");
+            if (badge) badge.textContent = "Đang đồng bộ Supabase...";
+
+            if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.fetchResults === "function") {
+                const cloudList = await window.LighthouseQuizCloud.fetchResults(TEST_ID);
+                if (Array.isArray(cloudList)) {
+                    cachedTeacherResults = cloudList;
+                    writeLocalResults(cloudList);
+                    if (badge) badge.textContent = "☁️ Đồng bộ từ Supabase";
+                    renderTeacherTable(cachedTeacherResults);
+                    return;
+                }
+            }
+
+            cachedTeacherResults = readLocalResults();
+            if (badge) badge.textContent = "💻 Dữ liệu trên thiết bị này";
+            renderTeacherTable(cachedTeacherResults);
+        }
+
+        function closeTeacherModal() {
+            document.getElementById("teacherModal").classList.add("hidden");
+        }
+
+        function renderTeacherTable(list) {
+            const items = Array.isArray(list) ? list : readLocalResults();
+            document.getElementById("totalSubmissionsCount").textContent = items.length;
+            const tbody = document.getElementById("resultsTableBody");
+
+            if (items.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 font-bold">
+                            Chưa có học sinh nào nộp bài cho đề Test 16.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = items.map((item, idx) => `
+                <tr class="hover:bg-blue-50/50 transition">
+                    <td class="py-3 px-4 text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(item.name)}</td>
+                    <td class="py-3 px-4 text-slate-600">${escapeHtml(item.className)}</td>
+                    <td class="py-3 px-4 text-center font-extrabold text-emerald-600">${item.correct} / ${item.total}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-full font-black text-xs ${
+                            parseFloat(item.score) >= 8 ? 'bg-emerald-100 text-emerald-700' :
+                            parseFloat(item.score) >= 5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'
+                        }">
+                            ${item.score} điểm
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(item.submittedAt)}</td>
+                </tr>
+            `).join("");
+        }
+
+        function exportResultsCSV() {
+            const list = cachedTeacherResults.length > 0 ? cachedTeacherResults : readLocalResults();
+            if (list.length === 0) {
+                alert("Chưa có dữ liệu kết quả để xuất file!");
+                return;
+            }
+            let csvContent = "\uFEFFSTT,Họ và tên,Lớp,Số câu đúng,Tổng số câu,Điểm hệ 10,Thời gian nộp\n";
+            list.forEach((item, idx) => {
+                csvContent += `${idx + 1},"${item.name.replace(/"/g, '""')}","${item.className.replace(/"/g, '""')}",${item.correct},${item.total},${item.score},"${item.submittedAt}"\n`;
+            });
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Ket_qua_Grade4_Test16_MsLinda.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function clearAllResults() {
+            if (confirm("Cô Linda có chắc chắn muốn xóa toàn bộ lịch sử điểm của Test 16 (cả trên máy và Supabase) không?")) {
+                if (window.LighthouseQuizCloud && typeof window.LighthouseQuizCloud.clearResults === "function") {
+                    await window.LighthouseQuizCloud.clearResults(TEST_ID);
+                }
+                localStorage.removeItem(STORAGE_KEY);
+                cachedTeacherResults = [];
+                renderTeacherTable([]);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function renderTabs() {
+            const tabsEl = document.getElementById("partTabs");
+            const activeIdx = Number(currentPartIdx);
+            tabsEl.innerHTML = QUIZ_DATA.map((p, idx) => {
+                const isActive = idx === activeIdx;
+                const answeredInPart = p.questions.filter(q => isQuestionAnswered(q.id)).length;
+                const allDone = answeredInPart === p.questions.length;
+                const btnStateClass = isActive
+                    ? 'part-tab-active bg-sky-600 text-white border-sky-700 shadow'
+                    : allDone
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                const badgeStateClass = isActive
+                    ? 'bg-white/25 text-white'
+                    : 'bg-slate-200 text-slate-700';
+
+                return `
+                    <button type="button" data-part-idx="${idx}" onclick="goToPart(${idx})" class="flex-shrink-0 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 border-2 ${btnStateClass}">
+                        <span>Part ${p.part}</span>
+                        <span class="text-[11px] px-1.5 py-0.5 rounded-full ${badgeStateClass}">
+                            ${answeredInPart}/${p.questions.length}
+                        </span>
+                    </button>
+                `;
+            }).join("");
+
+            const activeTabBtn = tabsEl.querySelector(`[data-part-idx="${activeIdx}"]`);
+            if (activeTabBtn && typeof activeTabBtn.scrollIntoView === "function") {
+                activeTabBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+            }
+        }
+
+        function isQuestionAnswered(qId) {
+            const val = userAnswers[qId];
+            if (Array.isArray(val)) return val.length > 0;
+            return val !== undefined && val !== null && val.toString().trim() !== "";
+        }
+
+        function updateProgress() {
+            let count = 0;
+            QUIZ_DATA.forEach(p => p.questions.forEach(q => {
+                if (isQuestionAnswered(q.id)) count++;
+            }));
+            document.getElementById("progressText").textContent = `${count} / ${TOTAL_QUESTIONS} câu`;
+            renderTabs();
+        }
+
+        function goToPart(idx) {
+            currentPartIdx = Number(idx);
+            renderTabs();
+            renderPart();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changePart(step) {
+            const next = Number(currentPartIdx) + Number(step);
+            if (next >= 0 && next < QUIZ_DATA.length) {
+                goToPart(next);
+            }
+        }
+
+        function normalizeStr(s) {
+            return (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[.,?!]/g, "").replace(/\s+/g, " ").trim();
+        }
+
+        function checkQuestionCorrect(q) {
+            const ans = userAnswers[q.id];
+            if (!ans) return false;
+
+            if (q.type === "reorder") {
+                const sentence = Array.isArray(ans) ? ans.map(i => q.words[i]).join(" ") : ans;
+                return normalizeStr(sentence) === normalizeStr(q.correct);
+            }
+            if (q.type === "fill_word" || q.type === "bank_select") {
+                const cleaned = normalizeStr(ans);
+                const validList = Array.isArray(q.accept) ? q.accept.map(normalizeStr) : [normalizeStr(q.correct)];
+                return validList.includes(cleaned);
+            }
+            if (q.type === "open_answer") {
+                const cleaned = normalizeStr(ans);
+                if (!cleaned) return false;
+                if (cleaned === normalizeStr(q.correct)) return true;
+                if (Array.isArray(q.keywords) && q.keywords.length > 0) {
+                    return q.keywords.some(kw => cleaned.includes(normalizeStr(kw)));
+                }
+                return false;
+            }
+            return ans === q.correct;
+        }
+
+        function findQuestionById(qId) {
+            for (const p of QUIZ_DATA) {
+                const found = p.questions.find(item => item.id === qId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function renderQuestionCard(q) {
+            const isCorrect = isSubmitted ? checkQuestionCorrect(q) : null;
+            let statusBadge = "";
+            if (isSubmitted) {
+                statusBadge = isCorrect
+                    ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
+                    : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Chưa đúng</span>`;
+            }
+
+            let bodyHtml = "";
+            if (q.type === "mcq" || q.type === "tf") {
+                const choices = q.type === "tf"
+                    ? [{ key: "True", text: "True (T - Đúng)" }, { key: "False", text: "False (F - Sai)" }]
+                    : q.options;
+                bodyHtml = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${choices.map(opt => {
+                            const selected = userAnswers[q.id] === opt.key;
+                            let extraClass = "bg-white border-slate-200 hover:border-sky-400 btn-3d";
+                            if (isSubmitted) {
+                                if (opt.key === q.correct) extraClass = "option-correct";
+                                else if (selected && opt.key !== q.correct) extraClass = "option-wrong";
+                                else extraClass = "bg-slate-50 border-slate-200 opacity-70";
+                            } else if (selected) {
+                                extraClass = "option-selected";
+                            }
+                            return `
+                                <button type="button" onclick="selectOption(${q.id}, '${opt.key}')" class="text-left px-4 py-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center gap-3 ${extraClass}">
+                                    <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
+                                        selected ? 'border-sky-600 bg-sky-600 text-white' : 'border-slate-300'
+                                    }">${selected ? '✓' : ''}</span>
+                                    <span>${opt.text}</span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            } else if (q.type === "num_15") {
+                const nums = ["1", "2", "3", "4", "5"];
+                bodyHtml = `
+                    <div class="flex flex-wrap gap-3">
+                        ${nums.map(nk => {
+                            const selected = userAnswers[q.id] === nk;
+                            let extraClass = "bg-white border-slate-200 hover:border-sky-400 btn-3d";
+                            if (isSubmitted) {
+                                if (nk === q.correct) extraClass = "option-correct";
+                                else if (selected && nk !== q.correct) extraClass = "option-wrong";
+                                else extraClass = "bg-slate-50 border-slate-200 opacity-70";
+                            } else if (selected) {
+                                extraClass = "option-selected";
+                            }
+                            return `
+                                <button type="button" onclick="selectOption(${q.id}, '${nk}')" class="w-12 h-12 rounded-2xl border-2 font-black text-lg flex items-center justify-center ${extraClass}">
+                                    ${nk}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            } else if (q.type === "bank_select") {
+                const selectedVal = userAnswers[q.id] || "";
+                bodyHtml = `
+                    <div class="flex flex-wrap gap-2">
+                        ${PART9_BANK.map(word => {
+                            const selected = selectedVal === word;
+                            let extraClass = "bg-sky-50 border-sky-200 text-sky-900 hover:bg-sky-100 word-chip";
+                            if (isSubmitted) {
+                                if (word === q.correct) extraClass = "option-correct text-emerald-900";
+                                else if (selected && word !== q.correct) extraClass = "option-wrong text-rose-900";
+                                else extraClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                            } else if (selected) {
+                                extraClass = "option-selected text-blue-900";
+                            }
+                            return `
+                                <button type="button" onclick="selectOption(${q.id}, '${word}')" class="px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm ${extraClass}">
+                                    ${word}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            } else if (q.type === "classify") {
+                const selectedGroup = userAnswers[q.id] || "";
+                bodyHtml = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${CLASSIFY_GROUPS.map(g => {
+                            const selected = selectedGroup === g.key;
+                            let extraClass = "bg-white border-slate-200 hover:border-sky-400 btn-3d";
+                            if (isSubmitted) {
+                                if (g.key === q.correct) extraClass = "option-correct";
+                                else if (selected && g.key !== q.correct) extraClass = "option-wrong";
+                                else extraClass = "bg-slate-50 border-slate-200 opacity-70";
+                            } else if (selected) {
+                                extraClass = "option-selected";
+                            }
+                            return `
+                                <button type="button" onclick="selectOption(${q.id}, '${g.key}')" class="px-3.5 py-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm text-center ${extraClass}">
+                                    ${g.title}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+            } else if (q.type === "reorder") {
+                const selectedIndices = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+                bodyHtml = `
+                    <div class="flex flex-wrap gap-2.5 mb-4">
+                        ${q.words.map((w, wIdx) => {
+                            const used = selectedIndices.includes(wIdx);
+                            return `
+                                <button type="button" ${used || isSubmitted ? 'disabled' : ''} onclick="addChipItem(${q.id}, ${wIdx})" class="px-3.5 py-2 rounded-xl font-extrabold text-sm sm:text-base border-2 ${
+                                    used
+                                    ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                                    : 'bg-sky-100 hover:bg-sky-200 text-sky-900 border-sky-300 word-chip'
+                                }">
+                                    ${w}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+                    <div class="min-h-[54px] bg-slate-50 border-2 border-dashed border-sky-300 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
+                        ${selectedIndices.length === 0
+                            ? `<span class="text-slate-400 text-sm font-semibold px-2">Bấm vào các thẻ từ ở trên để xếp thành câu...</span>`
+                            : selectedIndices.map((wIdx, pos) => `
+                                <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="removeChipItem(${q.id}, ${pos})" class="bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold px-3 py-1.5 rounded-xl shadow-sm transition text-sm">
+                                    ${q.words[wIdx]}
+                                </button>
+                            `).join("")
+                        }
+                        ${selectedIndices.length > 0 && !isSubmitted ? `
+                            <button type="button" onclick="clearChips(${q.id})" class="ml-auto text-xs font-bold text-rose-600 hover:underline px-2">
+                                Xóa xếp lại
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (q.type === "fill_word" || q.type === "open_answer") {
+                const val = userAnswers[q.id] || "";
+                const ph = q.type === "open_answer" ? "Nhập câu trả lời tiếng Anh..." : "Nhập từ/cụm từ tiếng Anh...";
+                bodyHtml = `
+                    <input type="text" ${isSubmitted ? 'disabled' : ''} value="${escapeHtml(val)}"
+                        oninput="handleTextInput(${q.id}, this.value)"
+                        placeholder="${ph}"
+                        class="w-full px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base focus:outline-none ${
+                            isSubmitted
+                            ? (isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
+                            : 'border-sky-300 bg-sky-50/40 focus:border-blue-600 text-slate-800'
+                        }">
+                `;
+            }
+
+            return `
+                <div id="question-card-${q.id}" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 ${
+                    isSubmitted
+                    ? (isCorrect ? 'border-emerald-400' : 'border-rose-300')
+                    : 'border-slate-200'
+                }">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                            ${escapeHtml(q.prompt)}
+                        </h3>
+                        ${statusBadge}
+                    </div>
+                    ${bodyHtml}
+                    ${renderExplanationBox(q, isCorrect)}
+                </div>
+            `;
+        }
+
+        function refreshSingleQuestionCard(qId) {
+            const q = findQuestionById(qId);
+            const cardEl = document.getElementById(`question-card-${qId}`);
+            if (!q || !cardEl) {
+                renderPart();
+                return;
+            }
+            cardEl.outerHTML = renderQuestionCard(q);
+        }
+
+        function renderPart() {
+            const p = QUIZ_DATA[currentPartIdx];
+            const container = document.getElementById("partContainer");
+
+            document.getElementById("prevPartBtn").disabled = currentPartIdx === 0;
+            document.getElementById("nextPartBtn").style.display = currentPartIdx === QUIZ_DATA.length - 1 ? "none" : "inline-block";
+
+            let html = `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-sky-200 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-black text-sky-700">${escapeHtml(p.title)}</h2>
+                            <p class="text-slate-600 font-semibold text-sm mt-1">${escapeHtml(p.subtitle)}</p>
+                        </div>
+                        <span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1.5 rounded-full">
+                            ${p.questions.length} câu hỏi
+                        </span>
+                    </div>
+            `;
+
+            if (p.audioPrimary) {
+                html += `
+                    <div class="mt-4 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-extrabold text-amber-900 text-sm flex items-center gap-2">
+                                🎧 Trình phát âm thanh ${escapeHtml(p.title)} (test16)
+                            </span>
+                            <button type="button" onclick="speakFallback(\`${p.fallbackScript.replace(/"/g, '&quot;')}\`)" class="text-xs bg-white hover:bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full border border-amber-300 transition">
+                                🗣️ Đọc giọng mẫu dự phòng
+                            </button>
+                        </div>
+                        <audio controls preload="metadata" class="w-full h-11 rounded-xl">
+                            <source src="${p.audioPrimary}" type="audio/mpeg">
+                            Trình duyệt của bạn không hỗ trợ phát âm thanh.
+                        </audio>
+                    </div>
+                `;
+            }
+
+            if (p.wordBank) {
+                html += `
+                    <div class="mt-4 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-black uppercase text-emerald-800 mr-1">📦 Word box:</span>
+                        ${p.wordBank.map(w => `<span class="bg-white border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-xl shadow-sm">${escapeHtml(w)}</span>`).join("")}
+                    </div>
+                `;
+            }
+
+            if (p.isPart3Gallery) {
+                html += `
+                    <div class="mt-4 bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4">
+                        <div class="text-xs font-black uppercase text-sky-700 mb-3">🖼️ Bảng tranh A – E (thư mục test16):</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                            ${PART3_PICTURES.map(pic => `
+                                <div onclick="openZoom('${pic.img}', '${escapeHtml(pic.label)}')" class="cursor-pointer bg-white rounded-2xl p-2 border-2 border-sky-100 hover:border-sky-400 transition text-center shadow-sm">
+                                    <img src="${pic.img}" alt="${escapeHtml(pic.label)}" class="h-24 mx-auto object-contain rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div class="hidden">${pic.fallbackSvg || ''}</div>
+                                    <div class="text-xs font-black text-blue-700 mt-1">${escapeHtml(pic.label)}</div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (p.passage) {
+                html += `
+                    <div class="mt-4 bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                        <div class="text-xs font-black uppercase text-indigo-600 tracking-wide mb-1">📖 Thông tin tham khảo:</div>
+                        ${p.passage.map(line => `
+                            <div class="bg-white px-4 py-3 rounded-xl border border-indigo-100 text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
+                                <span class="font-black text-indigo-700">${escapeHtml(line.speaker)}:</span> ${line.text}
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }
+
+            html += `</div><div class="space-y-4">`;
+            p.questions.forEach(q => {
+                html += renderQuestionCard(q);
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function selectOption(qId, key) {
+            if (isSubmitted) return;
+            userAnswers[qId] = key;
+            playClickSound();
+            updateProgress();
+            refreshSingleQuestionCard(qId);
+        }
+
+        function handleTextInput(qId, val) {
+            if (isSubmitted) return;
+            userAnswers[qId] = val;
+            updateProgress();
+        }
+
+        function addChipItem(qId, idx) {
+            if (isSubmitted) return;
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = [];
+            userAnswers[qId].push(idx);
+            playClickSound();
+            updateProgress();
+            refreshSingleQuestionCard(qId);
+        }
+
+        function removeChipItem(qId, pos) {
+            if (isSubmitted) return;
+            userAnswers[qId].splice(pos, 1);
+            updateProgress();
+            refreshSingleQuestionCard(qId);
+        }
+
+        function clearChips(qId) {
+            if (isSubmitted) return;
+            userAnswers[qId] = [];
+            updateProgress();
+            refreshSingleQuestionCard(qId);
+        }
+
+        async function submitQuiz() {
+            if (isSubmitted) return;
+            let correctCount = 0;
+            QUIZ_DATA.forEach(p => {
+                p.questions.forEach(q => {
+                    if (checkQuestionCorrect(q)) correctCount++;
+                });
+            });
+
+            isSubmitted = true;
+            const scoreTen = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
+
+            document.getElementById("resultStudentName").textContent = currentStudent.name || "con";
+            document.getElementById("scoreCount").textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
+            document.getElementById("scoreTen").textContent = scoreTen;
+            document.getElementById("resultBanner").classList.remove("hidden");
+            document.getElementById("submitBtn").disabled = true;
+            document.getElementById("submitBtn").classList.add("opacity-50", "cursor-not-allowed");
+
+            await saveStudentResult(correctCount, scoreTen);
+
+            renderPart();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            currentPartIdx = 0;
+            document.getElementById("resultBanner").classList.add("hidden");
+            document.getElementById("submitBtn").disabled = false;
+            document.getElementById("submitBtn").classList.remove("opacity-50", "cursor-not-allowed");
+            updateProgress();
+            renderPart();
+        }
+
+        function openZoom(src, caption) {
+            document.getElementById("zoomImg").src = src;
+            document.getElementById("zoomCaption").textContent = caption;
+            document.getElementById("zoomModal").classList.remove("hidden");
+        }
+
+        function closeZoom() {
+            document.getElementById("zoomModal").classList.add("hidden");
+        }
+
+        function speakFallback(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = 0.85;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function playClickSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        init();
+    </script>
+</body>
+</html>
