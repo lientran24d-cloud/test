@@ -415,11 +415,11 @@
                 isPart3Gallery: true,
                 fallbackScript: "Listening 3. Listen and number. 1. This is a farm. There are many animals here. 2. Why do you like Music? Because I want to be a singer. 3. Where is your school? It's in the town. 4. Where was Mai last summer? She was in Tokyo. 5. What do you do on Sports Day? I play badminton.",
                 questions: [
-                    { id: 16, type: "num_15", prompt: "Question 16. Picture A (16.3.A.png) — Số mấy?", correct: "4", explanation: "Theo đáp án: A-4." },
-                    { id: 17, type: "num_15", prompt: "Question 17. Picture B (16.3.B.png) — Số mấy?", correct: "1", explanation: "Theo đáp án: B-1." },
-                    { id: 18, type: "num_15", prompt: "Question 18. Picture C (16.3.C.png) — Số mấy?", correct: "3", explanation: "Theo đáp án: C-3." },
-                    { id: 19, type: "num_15", prompt: "Question 19. Picture D (16.3.D.png) — Số mấy?", correct: "5", explanation: "Theo đáp án: D-5." },
-                    { id: 20, type: "num_15", prompt: "Question 20. Picture E (16.3.E.png) — Số mấy?", correct: "2", explanation: "Theo đáp án: E-2." }
+                    { id: 16, type: "num_15", img: assetUrl("16.3.A.png"), prompt: "Question 16. Picture A — Số mấy?", correct: "4", explanation: "Theo đáp án: A-4." },
+                    { id: 17, type: "num_15", img: assetUrl("16.3.B.png"), prompt: "Question 17. Picture B — Số mấy?", correct: "1", explanation: "Theo đáp án: B-1." },
+                    { id: 18, type: "num_15", img: assetUrl("16.3.C.png"), prompt: "Question 18. Picture C — Số mấy?", correct: "3", explanation: "Theo đáp án: C-3." },
+                    { id: 19, type: "num_15", img: assetUrl("16.3.D.png"), prompt: "Question 19. Picture D — Số mấy?", correct: "5", explanation: "Theo đáp án: D-5." },
+                    { id: 20, type: "num_15", img: assetUrl("16.3.E.png"), prompt: "Question 20. Picture E — Số mấy?", correct: "2", explanation: "Theo đáp án: E-2." }
                 ]
             },
             {
@@ -866,7 +866,19 @@
                     ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
                     : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Chưa đúng</span>`;
             }
-
+let imgBlock = "";
+            if (q.img) {
+                imgBlock = `
+                    <div class="mb-4 flex justify-center">
+                        <div class="relative bg-slate-50 border-2 border-slate-200 rounded-2xl p-2 inline-block">
+                            <button type="button" onclick="openZoom('${q.img}', '${escapeHtml(q.prompt)}')" class="absolute top-2 right-2 bg-white/90 hover:bg-white text-slate-700 text-xs font-bold px-2 py-1 rounded-lg shadow border border-slate-200">
+                                🔍 Phóng to
+                            </button>
+                            <img src="${q.img}" alt="${escapeHtml(q.prompt)}" class="max-h-48 rounded-xl object-contain">
+                        </div>
+                    </div>
+                `;
+            }
             let bodyHtml = "";
             if (q.type === "mcq" || q.type === "tf") {
                 const choices = q.type === "tf"
@@ -1021,6 +1033,7 @@
                         </h3>
                         ${statusBadge}
                     </div>
+                    ${imgBlock}
                     ${bodyHtml}
                     ${renderExplanationBox(q, isCorrect)}
                 </div>
