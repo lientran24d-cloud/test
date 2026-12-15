@@ -322,7 +322,7 @@
             {
                 key: "C",
                 label: "C. Tokyo",
-                img: assetUrl("16.3.C.jpg"),
+                img: assetUrl("16.3.C.png"),
                 fallbackSvg: `<svg viewBox="0 0 120 90" class="w-full h-24"><rect width="120" height="90" rx="10" fill="#fef3c7"/><polygon points="35,72 60,26 85,72" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="60" y="84" font-size="8" font-weight="bold" text-anchor="middle" fill="#78350f">C. Tokyo</text></svg>`
             },
             {
@@ -415,11 +415,11 @@
                 isPart3Gallery: true,
                 fallbackScript: "Listening 3. Listen and number. 1. This is a farm. There are many animals here. 2. Why do you like Music? Because I want to be a singer. 3. Where is your school? It's in the town. 4. Where was Mai last summer? She was in Tokyo. 5. What do you do on Sports Day? I play badminton.",
                 questions: [
-                    { id: 16, type: "num_15", img: assetUrl("16.3.A.png"), prompt: "Question 16. Picture A — Số mấy?", correct: "4", explanation: "Theo đáp án: A-4." },
-                    { id: 17, type: "num_15", img: assetUrl("16.3.B.png"), prompt: "Question 17. Picture B — Số mấy?", correct: "1", explanation: "Theo đáp án: B-1." },
-                    { id: 18, type: "num_15", img: assetUrl("16.3.C.png"), prompt: "Question 18. Picture C — Số mấy?", correct: "3", explanation: "Theo đáp án: C-3." },
-                    { id: 19, type: "num_15", img: assetUrl("16.3.D.png"), prompt: "Question 19. Picture D — Số mấy?", correct: "5", explanation: "Theo đáp án: D-5." },
-                    { id: 20, type: "num_15", img: assetUrl("16.3.E.png"), prompt: "Question 20. Picture E — Số mấy?", correct: "2", explanation: "Theo đáp án: E-2." }
+                    { id: 16, type: "num_15", prompt: "Question 16. Picture A — Số mấy?", correct: "4", explanation: "Theo đáp án: A-4." },
+                    { id: 17, type: "num_15", prompt: "Question 17. Picture B — Số mấy?", correct: "1", explanation: "Theo đáp án: B-1." },
+                    { id: 18, type: "num_15", prompt: "Question 18. Picture C — Số mấy?", correct: "3", explanation: "Theo đáp án: C-3." },
+                    { id: 19, type: "num_15", prompt: "Question 19. Picture D — Số mấy?", correct: "5", explanation: "Theo đáp án: D-5." },
+                    { id: 20, type: "num_15", prompt: "Question 20. Picture E — Số mấy?", correct: "2", explanation: "Theo đáp án: E-2." }
                 ]
             },
             {
@@ -866,7 +866,8 @@
                     ? `<span class="bg-emerald-100 text-emerald-700 font-black text-xs px-3 py-1 rounded-full">✅ Đúng</span>`
                     : `<span class="bg-rose-100 text-rose-700 font-black text-xs px-3 py-1 rounded-full">❌ Chưa đúng</span>`;
             }
-let imgBlock = "";
+
+            let imgBlock = "";
             if (q.img) {
                 imgBlock = `
                     <div class="mb-4 flex justify-center">
@@ -879,6 +880,7 @@ let imgBlock = "";
                     </div>
                 `;
             }
+
             let bodyHtml = "";
             if (q.type === "mcq" || q.type === "tf") {
                 const choices = q.type === "tf"
@@ -1098,7 +1100,7 @@ let imgBlock = "";
                 `;
             }
 
-           if (p.isPart3Gallery) {
+            if (p.isPart3Gallery) {
                 const bannerUrl = assetUrl("Panner part3.png");
                 const picQuestionMap = [
                     { key: "A", qId: 16, label: "Tranh A", correct: "4", explanation: "Tranh A (trang trại) nghe ở câu số 4 -> chọn 4." },
@@ -1184,6 +1186,12 @@ let imgBlock = "";
                         `).join("")}
                     </div>
                 `;
+            }
+
+            if (p.isPart3Gallery) {
+                html += `</div>`;
+                container.innerHTML = html;
+                return;
             }
 
             html += `</div><div class="space-y-4">`;
