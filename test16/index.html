@@ -185,7 +185,7 @@
                     <span class="text-lg">⭐</span>
                     <div>
                         <div class="text-[10px] font-bold text-amber-700 uppercase leading-none">Tiến độ</div>
-                        <div id="progressText" class="text-xs sm:text-sm font-black text-amber-900">0 / 77 câu</div>
+                        <div id="progressText" class="text-xs sm:text-sm font-black text-amber-900">0 / 95 câu</div>
                     </div>
                 </div>
                 <button onclick="submitQuiz()" id="submitBtn" class="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black px-4 sm:px-5 py-2.5 rounded-2xl shadow-lg active:translate-y-0.5 transition text-sm">
@@ -206,7 +206,7 @@
             <div class="flex justify-center gap-4 my-4 flex-wrap">
                 <div class="bg-emerald-50 border-2 border-emerald-300 px-6 py-3 rounded-2xl">
                     <div class="text-xs font-bold text-emerald-700 uppercase">Số câu đúng</div>
-                    <div id="scoreCount" class="text-3xl font-black text-emerald-600">0 / 77</div>
+                    <div id="scoreCount" class="text-3xl font-black text-emerald-600">0 / 95</div>
                 </div>
                 <div class="bg-amber-50 border-2 border-amber-300 px-6 py-3 rounded-2xl">
                     <div class="text-xs font-bold text-amber-700 uppercase">Điểm số (Thang 10)</div>
@@ -298,7 +298,6 @@
 
     <script>
         const TEST_ID = "test16";
-        const TOTAL_QUESTIONS = 77;
         const GITHUB_BASE = "https://lientran24d-cloud.github.io/test/test16/";
         const STORAGE_KEY = "lighthouse_grade4_test16_results";
 
@@ -555,11 +554,11 @@
                     { speaker: "Peter", text: "Hello! I’m Peter. I’m ten years old and I’m from Singapore. My school is in the village. There are two buildings, a computer room and a playground. I get up at six thirty every day. On Fridays, I play football after school. My favourite subject is PE because I want to be a PE teacher. Last weekend, I was at the campsite with my family." }
                 ],
                 questions: [
-                    { id: 86, type: "open_answer", prompt: "Question 86 (1). How old is Peter?", correct: "He is ten years old.", keywords: ["ten"], explanation: "He is ten years old." },
-                    { id: 87, type: "open_answer", prompt: "Question 87 (2). Where is he from?", correct: "He is from Singapore.", keywords: ["singapore"], explanation: "He is from Singapore." },
-                    { id: 88, type: "open_answer", prompt: "Question 88 (3). Where is his school?", correct: "It is in the village.", keywords: ["village"], explanation: "It is in the village." },
-                    { id: 89, type: "open_answer", prompt: "Question 89 (4). What is his favourite subject?", correct: "His favourite subject is PE.", keywords: ["pe"], explanation: "His favourite subject is PE." },
-                    { id: 90, type: "open_answer", prompt: "Question 90 (5). Where was he last weekend?", correct: "He was at the campsite.", keywords: ["campsite"], explanation: "He was at the campsite." }
+                    { id: 86, type: "open_answer", prompt: "Question 86 (1). How old is Peter?", correct: "He is ten years old.", keywords: ["ten years old", "ten"], explanation: "He is ten years old." },
+                    { id: 87, type: "open_answer", prompt: "Question 87 (2). Where is he from?", correct: "He is from Singapore.", keywords: ["from singapore", "singapore"], explanation: "He is from Singapore." },
+                    { id: 88, type: "open_answer", prompt: "Question 88 (3). Where is his school?", correct: "It is in the village.", keywords: ["in the village", "village"], explanation: "It is in the village." },
+                    { id: 89, type: "open_answer", prompt: "Question 89 (4). What is his favourite subject?", correct: "His favourite subject is PE.", keywords: ["favourite subject is pe", "is pe"], explanation: "His favourite subject is PE." },
+                    { id: 90, type: "open_answer", prompt: "Question 90 (5). Where was he last weekend?", correct: "He was at the campsite.", keywords: ["at the campsite", "campsite"], explanation: "He was at the campsite." }
                 ]
             },
             {
@@ -567,14 +566,16 @@
                 title: "D.13. Answer about yourself (5 câu)",
                 subtitle: "Trả lời câu hỏi về bản thân con bằng mẫu câu đúng ngữ pháp (Câu 91 – 95)",
                 questions: [
-                    { id: 91, type: "open_answer", prompt: "Question 91 (1). What time do you go to school?", correct: "I go to school at seven o'clock.", keywords: ["go to school", "at"], explanation: "Mẫu câu: I go to school at + giờ (ví dụ: I go to school at seven o'clock.)." },
-                    { id: 92, type: "open_answer", prompt: "Question 92 (2). What do you do on Sundays?", correct: "I play football on Sundays.", keywords: ["i ", "on sundays", "sunday"], explanation: "Mẫu câu: I + hoạt động + on Sundays (ví dụ: I play football on Sundays.)." },
-                    { id: 93, type: "open_answer", prompt: "Question 93 (3). What is your favourite subject?", correct: "My favourite subject is English.", keywords: ["favourite subject", "is "], explanation: "Mẫu câu: My favourite subject is + môn học (ví dụ: My favourite subject is English.)." },
-                    { id: 94, type: "open_answer", prompt: "Question 94 (4). When is your Sports Day?", correct: "It is in March.", keywords: ["in "], explanation: "Mẫu câu: It is in + tháng (ví dụ: It is in March.)." },
-                    { id: 95, type: "open_answer", prompt: "Question 95 (5). Where were you last summer?", correct: "I was at the beach last summer.", keywords: ["was "], explanation: "Mẫu câu quá khứ: I was at/in + địa điểm (ví dụ: I was at the beach last summer.)." }
+                    { id: 91, type: "open_answer", prompt: "Question 91 (1). What time do you go to school?", correct: "I go to school at seven o'clock.", keywords: ["i go to school at", "go to school at"], explanation: "Mẫu câu: I go to school at + giờ (ví dụ: I go to school at seven o'clock.)." },
+                    { id: 92, type: "open_answer", prompt: "Question 92 (2). What do you do on Sundays?", correct: "I play football on Sundays.", keywords: ["on sundays", "on sunday"], explanation: "Mẫu câu: I + hoạt động + on Sundays (ví dụ: I play football on Sundays.)." },
+                    { id: 93, type: "open_answer", prompt: "Question 93 (3). What is your favourite subject?", correct: "My favourite subject is English.", keywords: ["my favourite subject is", "favourite subject is"], explanation: "Mẫu câu: My favourite subject is + môn học (ví dụ: My favourite subject is English.)." },
+                    { id: 94, type: "open_answer", prompt: "Question 94 (4). When is your Sports Day?", correct: "It is in March.", keywords: ["it is in", "sports day is in"], explanation: "Mẫu câu: It is in + tháng (ví dụ: It is in March.)." },
+                    { id: 95, type: "open_answer", prompt: "Question 95 (5). Where were you last summer?", correct: "I was at the beach last summer.", keywords: ["i was at", "i was in"], explanation: "Mẫu câu quá khứ: I was at/in + địa điểm (ví dụ: I was at the beach last summer.)." }
                 ]
             }
         ];
+
+        const TOTAL_QUESTIONS = QUIZ_DATA.reduce((sum, p) => sum + p.questions.length, 0);
 
         let currentStudent = { name: "", className: "" };
         let currentPartIdx = 0;
@@ -712,13 +713,13 @@
                     <td class="py-3 px-4 text-slate-500">${idx + 1}</td>
                     <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(item.name)}</td>
                     <td class="py-3 px-4 text-slate-600">${escapeHtml(item.className)}</td>
-                    <td class="py-3 px-4 text-center font-extrabold text-emerald-600">${item.correct} / ${item.total}</td>
+                    <td class="py-3 px-4 text-center font-extrabold text-emerald-600">${item.correct} / ${item.total || TOTAL_QUESTIONS}</td>
                     <td class="py-3 px-4 text-center">
                         <span class="px-2.5 py-1 rounded-full font-black text-xs ${
                             parseFloat(item.score) >= 8 ? 'bg-emerald-100 text-emerald-700' :
                             parseFloat(item.score) >= 5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'
                         }">
-                            ${item.score} điểm
+                            ${Math.min(10, parseFloat(item.score) || 0).toFixed(1)} điểm
                         </span>
                     </td>
                     <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(item.submittedAt)}</td>
@@ -734,7 +735,8 @@
             }
             let csvContent = "\uFEFFSTT,Họ và tên,Lớp,Số câu đúng,Tổng số câu,Điểm hệ 10,Thời gian nộp\n";
             list.forEach((item, idx) => {
-                csvContent += `${idx + 1},"${item.name.replace(/"/g, '""')}","${item.className.replace(/"/g, '""')}",${item.correct},${item.total},${item.score},"${item.submittedAt}"\n`;
+                const safeScore = Math.min(10, parseFloat(item.score) || 0).toFixed(1);
+                csvContent += `${idx + 1},"${item.name.replace(/"/g, '""')}","${item.className.replace(/"/g, '""')}",${item.correct},${item.total || TOTAL_QUESTIONS},${safeScore},"${item.submittedAt}"\n`;
             });
             const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
@@ -803,7 +805,8 @@
             QUIZ_DATA.forEach(p => p.questions.forEach(q => {
                 if (isQuestionAnswered(q.id)) count++;
             }));
-            document.getElementById("progressText").textContent = `${count} / ${TOTAL_QUESTIONS} câu`;
+            const safeCount = Math.min(count, TOTAL_QUESTIONS);
+            document.getElementById("progressText").textContent = `${safeCount} / ${TOTAL_QUESTIONS} câu`;
             renderTabs();
         }
 
@@ -840,7 +843,7 @@
             }
             if (q.type === "open_answer") {
                 const cleaned = normalizeStr(ans);
-                if (!cleaned) return false;
+                if (!cleaned || cleaned.length < 2) return false;
                 if (cleaned === normalizeStr(q.correct)) return true;
                 if (Array.isArray(q.keywords) && q.keywords.length > 0) {
                     return q.keywords.some(kw => cleaned.includes(normalizeStr(kw)));
@@ -1241,15 +1244,16 @@
 
         async function submitQuiz() {
             if (isSubmitted) return;
-            let correctCount = 0;
+            let rawCorrect = 0;
             QUIZ_DATA.forEach(p => {
                 p.questions.forEach(q => {
-                    if (checkQuestionCorrect(q)) correctCount++;
+                    if (checkQuestionCorrect(q)) rawCorrect++;
                 });
             });
 
+            const correctCount = Math.min(rawCorrect, TOTAL_QUESTIONS);
             isSubmitted = true;
-            const scoreTen = ((correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
+            const scoreTen = Math.min(10, (correctCount / TOTAL_QUESTIONS) * 10).toFixed(1);
 
             document.getElementById("resultStudentName").textContent = currentStudent.name || "con";
             document.getElementById("scoreCount").textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
